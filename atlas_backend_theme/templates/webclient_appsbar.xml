@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Atlas Backend Theme — body classes for apps bar -->
+
+<odoo>
+	
+    <!-- Inherit the webclient bootstrap to add custom body classes -->
+	<template id="my_theme_webclient_bootstrap_appsbar" name="Web Client" inherit_id="web.webclient_bootstrap">
+        <!-- Add a class to the <body> tag based on the user's sidebar preference -->
+        <xpath expr="//t[@t-call='web.layout']" position="before">
+            <t t-set="body_sidebar_classname" t-value="'tt_sidebar_type_' + (request.env.user.sidebar_type or 'large')"/>
+            <t t-set="user_density" t-value="request.env.user.atlas_density_mode"/>
+            <t t-set="body_density" t-value="user_density if user_density in ('comfortable', 'compact') else request.env['ir.config_parameter'].sudo().get_str('atlas_backend_theme.ui_density', 'compact')"/>
+            <t t-set="body_density_classname" t-value="'o_atlas_density_' + (body_density or 'compact')"/>
+        </xpath>
+        <xpath expr="//t[@t-call='web.layout']" position="attributes">
+            <attribute name="body_classname.f">o_web_client #{body_sidebar_classname} #{body_density_classname}</attribute>
+        </xpath>
+    </template>
+    
+</odoo>

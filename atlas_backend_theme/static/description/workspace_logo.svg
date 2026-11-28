@@ -1,0 +1,26 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="128" fill="#0D1425"/>
+  <rect x="96" y="96" width="320" height="320" rx="96" fill="url(#bgGlow)"/>
+  <path d="M256 126L284.229 210.771H373L301.193 263.157L328.646 348L256 294.714L183.354 348L210.807 263.157L139 210.771H227.771L256 126Z" fill="url(#starFill)"/>
+  <circle cx="126" cy="126" r="22" fill="#4F8DFF"/>
+  <circle cx="386" cy="126" r="22" fill="#4F8DFF"/>
+  <circle cx="126" cy="386" r="22" fill="#4F8DFF"/>
+  <circle cx="386" cy="386" r="22" fill="#4F8DFF"/>
+  <path d="M126 126L202 202" stroke="#9DBFFF" stroke-width="18" stroke-linecap="round" stroke-opacity="0.75"/>
+  <path d="M386 126L310 202" stroke="#9DBFFF" stroke-width="18" stroke-linecap="round" stroke-opacity="0.75"/>
+  <path d="M126 386L202 310" stroke="#9DBFFF" stroke-width="18" stroke-linecap="round" stroke-opacity="0.75"/>
+  <path d="M386 386L310 310" stroke="#9DBFFF" stroke-width="18" stroke-linecap="round" stroke-opacity="0.75"/>
+  <circle cx="256" cy="256" r="40" fill="#FFFFFF" fill-opacity="0.18"/>
+  <circle cx="256" cy="256" r="22" fill="#FFFFFF"/>
+  <defs>
+    <linearGradient id="bgGlow" x1="96" y1="96" x2="416" y2="416" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#16315F"/>
+      <stop offset="1" stop-color="#0E1A35"/>
+    </linearGradient>
+    <linearGradient id="starFill" x1="256" y1="126" x2="256" y2="348" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D9E7FF"/>
+      <stop offset="0.52" stop-color="#7BA7FF"/>
+      <stop offset="1" stop-color="#3E72FF"/>
+    </linearGradient>
+  </defs>
+</svg>

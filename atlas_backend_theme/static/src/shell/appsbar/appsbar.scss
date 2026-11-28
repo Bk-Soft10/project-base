@@ -1,0 +1,293 @@
+.o_atlas_sidebar_backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 1098;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+}
+
+.o_atlas_sidebar_panel,
+.tt_apps_sidebar_panel {
+    width: var(--tt-sidebar-width, var(--atlas-shell-sidebar-expanded));
+    min-width: var(--tt-sidebar-width, var(--atlas-shell-sidebar-expanded));
+    background: var(--atlas-surface-sidebar);
+    border-right: 1px solid var(--atlas-border-color);
+    overflow-y: hidden;
+    overflow-x: hidden;
+    position: relative;
+    z-index: 1099;
+    transition: width 180ms ease, transform 180ms ease;
+}
+
+.o_atlas_sidebar,
+.tt_apps_sidebar {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 10px 10px 12px;
+    overflow: hidden;
+}
+
+.o_atlas_sidebar_header {
+    flex: 0 0 auto;
+}
+
+.o_atlas_sidebar_separator {
+    height: 1px;
+    margin: 0 8px 10px;
+    background: color-mix(in srgb, var(--atlas-sidebar-text) 14%, transparent);
+}
+
+.o_atlas_sidebar_brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    margin-bottom: 12px;
+    padding: 8px;
+    width: 100%;
+    border: 0;
+    margin-inline: 0;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+    border-radius: var(--atlas-radius-8);
+    transition: background-color 0.12s ease;
+
+    &:hover {
+        background: color-mix(in srgb, var(--atlas-sidebar-active, #ffffff) 8%, transparent);
+    }
+
+    &:focus-visible {
+        outline: 2px solid color-mix(in srgb, var(--atlas-sidebar-active, #ffffff) 45%, transparent);
+        outline-offset: 2px;
+    }
+}
+
+.o_atlas_sidebar_brand_icon {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--atlas-radius-8);
+    background: rgba(37, 99, 235, 0.2);
+    color: #bfdbfe;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.o_atlas_sidebar_brand_logo {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+    display: block;
+}
+
+.o_atlas_sidebar_brand_text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.o_atlas_sidebar_brand_name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--atlas-sidebar-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.o_atlas_sidebar_brand_subtitle {
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--atlas-sidebar-text) 72%, transparent);
+}
+
+.o_atlas_sidebar_menu_viewport {
+    @include tt-disable-scrollbar();
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 2px;
+}
+
+.o_atlas_sidebar_menu,
+.tt_apps_sidebar_menu {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1 1 auto;
+}
+
+.o_atlas_sidebar_item > .o_atlas_sidebar_link,
+.tt_apps_sidebar_menu > li > a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: var(--atlas-font-size-sm);
+    font-weight: 500;
+    min-height: 42px;
+    padding: 9px 10px;
+    border-radius: var(--atlas-radius-8);
+    text-decoration: none;
+    color: var(--atlas-sidebar-text);
+    opacity: 0.86;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.o_atlas_sidebar_item > .o_atlas_sidebar_link:hover,
+.o_atlas_sidebar_item.active > .o_atlas_sidebar_link,
+.tt_apps_sidebar_menu > li:hover > a,
+.tt_apps_sidebar_menu > li.active > a {
+    background: color-mix(in srgb, var(--atlas-sidebar-active) 10%, transparent);
+    color: var(--atlas-sidebar-active);
+    opacity: 1;
+}
+
+.o_atlas_sidebar_item > .o_atlas_sidebar_link:focus-visible {
+    outline: 2px solid var(--atlas-focus-ring);
+    outline-offset: 1px;
+}
+
+.o_atlas_sidebar_icon,
+.tt_apps_sidebar_icon {
+    width: 22px;
+    height: 22px;
+    border-radius: var(--atlas-radius-4);
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+.o_atlas_sidebar_icon.o_atlas_symbol_icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--atlas-sidebar-text);
+}
+
+.o_atlas_sidebar_item:hover .o_atlas_sidebar_icon.o_atlas_symbol_icon,
+.o_atlas_sidebar_item.active .o_atlas_sidebar_icon.o_atlas_symbol_icon,
+.tt_apps_sidebar_menu > li:hover .tt_apps_sidebar_icon.o_atlas_symbol_icon,
+.tt_apps_sidebar_menu > li.active .tt_apps_sidebar_icon.o_atlas_symbol_icon {
+    color: var(--atlas-sidebar-active);
+}
+
+.o_atlas_sidebar_name,
+.tt_apps_sidebar_name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.o_atlas_sidebar_utilities {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.o_atlas_sidebar_utility_link {
+    min-height: 38px;
+    padding: 8px 10px;
+    border-radius: var(--atlas-radius-8);
+    color: color-mix(in srgb, var(--atlas-sidebar-text) 86%, transparent);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--atlas-font-size-sm);
+    font-weight: 500;
+}
+
+.o_atlas_sidebar_utility_link:hover {
+    color: var(--atlas-sidebar-active);
+    background: color-mix(in srgb, var(--atlas-sidebar-active) 10%, transparent);
+}
+
+.o_atlas_sidebar_utility_label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tt_sidebar_type_large,
+.o_atlas_sidebar_expanded {
+    --tt-sidebar-width: var(--atlas-shell-sidebar-expanded);
+}
+
+.tt_sidebar_type_small,
+.o_atlas_sidebar_collapsed {
+    --tt-sidebar-width: var(--atlas-shell-sidebar-collapsed);
+}
+
+.tt_sidebar_type_small .o_atlas_sidebar_name,
+.o_atlas_sidebar_collapsed .o_atlas_sidebar_name,
+.tt_sidebar_type_small .tt_apps_sidebar_name,
+.o_atlas_sidebar_collapsed .tt_apps_sidebar_name,
+.tt_sidebar_type_small .o_atlas_sidebar_brand_text,
+.o_atlas_sidebar_collapsed .o_atlas_sidebar_brand_text,
+.tt_sidebar_type_small .o_atlas_sidebar_utility_label,
+.o_atlas_sidebar_collapsed .o_atlas_sidebar_utility_label {
+    display: none;
+}
+
+.tt_sidebar_type_small .o_atlas_sidebar_brand,
+.o_atlas_sidebar_collapsed .o_atlas_sidebar_brand {
+    justify-content: center;
+}
+
+.tt_sidebar_type_small .o_atlas_sidebar_separator,
+.o_atlas_sidebar_collapsed .o_atlas_sidebar_separator {
+    margin-inline: 0;
+}
+
+.tt_sidebar_type_small .o_atlas_sidebar_utility_link,
+.o_atlas_sidebar_collapsed .o_atlas_sidebar_utility_link {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.tt_sidebar_type_invisible {
+    --tt-sidebar-width: 0;
+}
+
+@media (max-width: 991.98px) {
+    .tt_apps_sidebar_panel,
+    .o_atlas_sidebar_panel {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        width: var(--atlas-shell-sidebar-expanded);
+        min-width: var(--atlas-shell-sidebar-expanded);
+    }
+
+    .o_atlas_sidebar_mobile_open .tt_apps_sidebar_panel,
+    .o_atlas_sidebar_mobile_open .o_atlas_sidebar_panel {
+        transform: translateX(0);
+    }
+
+    .o_atlas_sidebar_mobile_open .o_atlas_sidebar_backdrop {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="atlas_auth_login_layout" inherit_id="web.login_layout" name="Atlas Auth Layout">
+        <xpath expr="//div[hasclass('container')]" position="replace">
+            <t t-call-assets="atlas_backend_theme.assets_auth"/>
+            <t t-set="atlas_company" t-value="request.env.company.sudo()"/>
+            <t t-set="atlas_path" t-value="request.httprequest.path"/>
+            <t t-set="atlas_logo_url" t-value="not atlas_company.uses_default_logo and ('/web/image/res.company/%s/logo' % atlas_company.id) or '/atlas_backend_theme/static/description/icon.png'"/>
+            <t t-set="atlas_auth_bg_url" t-value="atlas_company.auth_background_image and '/web/image/res.company/%s/auth_background_image' % atlas_company.id or False"/>
+            <t t-set="atlas_auth_copy" t-value="atlas_company._atlas_auth_copy(atlas_path)"/>
+            <div
+                class="container-fluid o_atlas_auth_page"
+                t-att-style="atlas_auth_bg_url and ('background-image: linear-gradient(rgba(248, 250, 252, 0.90), rgba(248, 250, 252, 0.90)), url(%s);' % atlas_auth_bg_url) or None"
+            >
+                <main class="o_atlas_auth_card" aria-labelledby="atlas_auth_heading">
+                    <header class="o_atlas_auth_brand">
+                        <img class="o_atlas_auth_brand_logo" t-att-src="atlas_logo_url" t-att-alt="atlas_company.name"/>
+                        <div class="o_atlas_auth_brand_name text-break" t-out="atlas_company.name"/>
+                        <div t-if="atlas_company.atlas_brand_subtitle" class="o_atlas_auth_brand_subtitle" t-out="atlas_company.atlas_brand_subtitle"/>
+                    </header>
+
+                    <section class="o_atlas_auth_intro">
+                        <span t-if="atlas_company.atlas_shell_badge" class="o_atlas_auth_badge" t-out="atlas_company.atlas_shell_badge"/>
+                        <h1 id="atlas_auth_heading" t-out="atlas_auth_copy[0]"/>
+                        <p t-out="atlas_auth_copy[1]"/>
+                    </section>
+
+                    <div class="o_atlas_auth_form_wrap">
+                        <t t-out="0"/>
+                    </div>
+
+                    <footer class="o_atlas_auth_footer" t-if="not disable_footer">
+                        <a t-if="not disable_database_manager" href="/web/database/manager">Manage databases</a>
+                        <span t-if="not disable_database_manager" aria-hidden="true">·</span>
+                        <a href="https://www.odoo.com?utm_source=db&amp;utm_medium=auth" target="_blank" rel="noopener noreferrer">Powered by Odoo</a>
+                    </footer>
+                </main>
+                <p class="o_atlas_auth_security_note">Secure access to your workspace</p>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

@@ -1,0 +1,18 @@
+/* List-view stat tiles (e.g. Purchase RFQ dashboard) use btn-primary; tint from theme settings. */
+.o_atlas_shell .o_purchase_dashboard .btn.btn-primary {
+    --_atlas-dash-tile: var(--atlas-dashboard-tile-bg, var(--atlas-primary));
+    --_atlas-dash-tile-text: var(--atlas-dashboard-tile-text, #ffffff);
+    // Odoo's Bootstrap build uses --btn-* (empty variable prefix).
+    --btn-bg: var(--_atlas-dash-tile);
+    --btn-border-color: var(--_atlas-dash-tile);
+    --btn-color: var(--_atlas-dash-tile-text);
+    --btn-hover-bg: color-mix(in srgb, var(--_atlas-dash-tile) 88%, black);
+    --btn-hover-border-color: color-mix(in srgb, var(--_atlas-dash-tile) 88%, black);
+    --btn-hover-color: var(--_atlas-dash-tile-text);
+    --btn-active-bg: color-mix(in srgb, var(--_atlas-dash-tile) 78%, black);
+    --btn-active-border-color: color-mix(in srgb, var(--_atlas-dash-tile) 78%, black);
+    --btn-active-color: var(--_atlas-dash-tile-text);
+    background-color: var(--_atlas-dash-tile) !important;
+    border-color: var(--_atlas-dash-tile) !important;
+    color: var(--_atlas-dash-tile-text) !important;
+}

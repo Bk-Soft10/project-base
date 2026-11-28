@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+  <!-- Override entire desktop t-else block -->
+  <t t-name="home_theme.NavBar.AppsMenu" t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension">
+    <xpath expr="//t[@t-else='']" position="replace">
+      <t t-else="">
+        <!-- Case 1: initial Home, no app visited yet -> show nothing -->
+        <t t-if="this.htHomeMenu?.hasHomeMenu and !this.htHomeMenu.hasBackgroundAction">
+          <!-- nothing -->
+        </t>
+
+        <!-- Case 2: Home after visiting an app -> right arrow to go back -->
+        <a t-elif="this.htHomeMenu?.hasHomeMenu"
+           href="#"
+           class="o_menu_toggle o_home_menu_toggle border-0"
+           accesskey="h"
+           title="Back to app"
+           t-on-click.prevent="() => this.htToggleHome(false)"
+        >
+          <i class="oi oi-arrow-right" data-icon="arrow_forward"/>
+        </a>
+
+        <!-- Case 3: inside an app -> app icon, hover reveals the Home arrow -->
+        <a t-elif="!this.isScopedApp"
+           href="#"
+           class="o_menu_toggle o_app_toggle border-0"
+           accesskey="h"
+           title="Go to Home"
+           t-on-click.prevent="() => this.htToggleHome(true)"
+        >
+          <img t-if="this.currentApp?.webIconData"
+               class="o_app_icon"
+               t-att-src="this.currentApp.webIconData"
+               t-att-alt="this.currentApp.name"/>
+          <!-- No current app (e.g. inside the Website editor): show the Home
+               arrow directly instead of the generic apps grid. -->
+          <i t-else="" class="oi oi-arrow-left" data-icon="arrow_back"/>
+          <!-- arrow shown on hover over the app icon -->
+          <i class="oi oi-arrow-left o_hover_arrow" data-icon="arrow_back"/>
+        </a>
+
+        <!-- Case 4: scoped app (PWA) -> spacer -->
+        <div t-else="" class="mx-2"/>
+      </t>
+    </xpath>
+  </t>
+
+</templates>

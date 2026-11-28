@@ -1,0 +1,148 @@
+// Atlas dialog surfaces and actions use the same runtime tokens as the shell.
+.o_dialog {
+    .modal-content {
+        overflow: hidden;
+        border: 1px solid var(--atlas-border-color, #e3e8f3);
+        border-radius: var(--atlas-radius-8, 8px);
+        background: var(--atlas-surface-raised, #ffffff);
+        color: var(--atlas-text-primary, #0f172a);
+        box-shadow: 0 18px 48px rgba(15, 23, 42, 0.16);
+    }
+
+    .modal-header {
+        min-height: 54px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--atlas-border-color, #e3e8f3);
+        background: var(--atlas-surface-topbar, var(--atlas-surface-raised, #ffffff));
+        color: var(--atlas-text-primary, #0f172a);
+    }
+
+    .modal-title {
+        color: var(--atlas-text-primary, #0f172a);
+        font-size: var(--atlas-font-size-md, 14px);
+        font-weight: 600;
+    }
+
+    .modal-body {
+        background: var(--atlas-surface-raised, #ffffff);
+        color: var(--atlas-text-primary, #0f172a);
+    }
+
+    .modal-footer {
+        justify-content: flex-end !important;
+        gap: 8px !important;
+        min-height: 60px;
+        padding: 10px 16px;
+        border-top: 1px solid var(--atlas-border-color, #e3e8f3);
+        background: color-mix(
+            in srgb,
+            var(--atlas-surface-raised, #ffffff) 88%,
+            var(--atlas-surface-bg, #f3f5fb)
+        );
+        color: var(--atlas-text-primary, #0f172a);
+    }
+
+    .modal-footer .btn {
+        min-height: 36px;
+        margin: 0 !important;
+        padding: 7px 14px;
+        border-radius: var(--atlas-radius-4, 4px);
+        font-size: var(--atlas-font-size-sm, 13px);
+        font-weight: 600;
+        box-shadow: none;
+    }
+
+    .modal-footer .btn-primary {
+        --btn-color: var(--atlas-text-inverse, #ffffff);
+        --btn-bg: var(--atlas-primary, #1d4ed8);
+        --btn-border-color: var(--atlas-primary, #1d4ed8);
+        --btn-hover-color: var(--atlas-text-inverse, #ffffff);
+        --btn-hover-bg: color-mix(in srgb, var(--atlas-primary, #1d4ed8) 88%, #0f172a);
+        --btn-hover-border-color: color-mix(in srgb, var(--atlas-primary, #1d4ed8) 88%, #0f172a);
+        --btn-active-color: var(--atlas-text-inverse, #ffffff);
+        --btn-active-bg: color-mix(in srgb, var(--atlas-primary, #1d4ed8) 78%, #0f172a);
+        --btn-active-border-color: color-mix(in srgb, var(--atlas-primary, #1d4ed8) 78%, #0f172a);
+        --btn-disabled-color: color-mix(in srgb, var(--atlas-text-inverse, #ffffff) 70%, transparent);
+        --btn-disabled-bg: color-mix(in srgb, var(--atlas-primary, #1d4ed8) 55%, #94a3b8);
+        --btn-disabled-border-color: color-mix(in srgb, var(--atlas-primary, #1d4ed8) 55%, #94a3b8);
+    }
+
+    .modal-footer .btn-secondary,
+    .modal-footer .btn-outline-secondary {
+        --btn-color: var(--atlas-text-primary, #0f172a);
+        --btn-bg: var(--atlas-surface-raised, #ffffff);
+        --btn-border-color: var(--atlas-border-color, #e3e8f3);
+        --btn-hover-color: var(--atlas-text-primary, #0f172a);
+        --btn-hover-bg: var(--atlas-hover-bg, #edf3ff);
+        --btn-hover-border-color: color-mix(in srgb, var(--atlas-primary, #1d4ed8) 35%, var(--atlas-border-color, #e3e8f3));
+        --btn-active-color: var(--atlas-text-primary, #0f172a);
+        --btn-active-bg: color-mix(in srgb, var(--atlas-hover-bg, #edf3ff) 82%, var(--atlas-primary, #1d4ed8));
+        --btn-active-border-color: var(--atlas-primary, #1d4ed8);
+    }
+
+    .modal-footer .btn-link {
+        color: var(--atlas-primary, #1d4ed8);
+        text-decoration: none;
+    }
+
+    .modal-footer .btn-link:hover {
+        color: color-mix(in srgb, var(--atlas-primary, #1d4ed8) 82%, #0f172a);
+        background: var(--atlas-hover-bg, #edf3ff);
+    }
+
+    .modal-footer .btn:focus-visible,
+    .modal-header .btn:focus-visible {
+        outline: 2px solid var(--atlas-focus-ring, rgba(29, 78, 216, 0.26));
+        outline-offset: 2px;
+    }
+
+    .modal-header .btn,
+    .modal-header .btn-close,
+    .tt_btn_dialog_size {
+        color: var(--atlas-text-muted, #6f7d95);
+        border-radius: var(--atlas-radius-4, 4px);
+        opacity: 1;
+    }
+
+    .modal-header .btn:hover,
+    .modal-header .btn-close:hover,
+    .tt_btn_dialog_size:hover {
+        background: var(--atlas-hover-bg, #edf3ff);
+        color: var(--atlas-text-primary, #0f172a);
+    }
+
+    .modal-body .form-control,
+    .modal-body .o_input,
+    .modal-body .o-autocomplete--input,
+    .modal-body select {
+        border-color: var(--atlas-border-color, #e3e8f3);
+        border-radius: var(--atlas-radius-4, 4px);
+        background-color: var(--atlas-surface-raised, #ffffff);
+        color: var(--atlas-text-primary, #0f172a);
+    }
+
+    .modal-body .form-control:focus,
+    .modal-body .o_input:focus,
+    .modal-body .o-autocomplete--input:focus,
+    .modal-body select:focus {
+        border-color: var(--atlas-primary, #1d4ed8);
+        box-shadow: 0 0 0 0.2rem var(--atlas-focus-ring, rgba(29, 78, 216, 0.26));
+    }
+
+    .modal-body .form-control::placeholder,
+    .modal-body .o_input::placeholder,
+    .modal-body .o-autocomplete--input::placeholder,
+    .modal-body .text-muted {
+        color: var(--atlas-text-muted, #6f7d95) !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .o_dialog .modal-footer {
+        padding: 10px 12px;
+    }
+
+    .o_dialog .modal-footer .btn {
+        flex: 1 1 auto;
+    }
+}

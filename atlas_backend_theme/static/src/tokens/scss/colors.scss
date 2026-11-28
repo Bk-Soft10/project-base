@@ -1,0 +1,51 @@
+// Atlas design tokens.
+$tt_color_appsmenu_text: #334155;
+$tt_color_appbar_text: #e5eaff;
+$tt_color_appbar_active: #ffffff;
+$tt_color_appbar_background: #071b83;
+$tt_color_theme_primary: #1d4ed8;
+$tt_color_theme_background: #f3f5fb;
+$tt_color_theme_text: #0f172a;
+$tt_color_theme_text_muted: #6f7d95;
+$tt_color_theme_button_text: #f8fafc;
+
+$tt-appsmenu-color: $tt_color_appsmenu_text;
+$tt-appbar-color: $tt_color_appbar_text;
+$tt-appbar-active: $tt_color_appbar_active;
+$tt-appbar-background: $tt_color_appbar_background;
+
+:root,
+.o_web_client {
+    --atlas-primary: #{$tt_color_theme_primary};
+    --atlas-systray-badge-bg: #{$tt_color_theme_primary};
+    --atlas-systray-badge-text: #ffffff;
+    --atlas-dashboard-tile-bg: #{$tt_color_theme_primary};
+    --atlas-dashboard-tile-text: #ffffff;
+    /* Page / topbar / card surfaces: set at runtime (after assets) from Theme Settings — see webclient_runtime_variables.xml */
+    --atlas-search-surface: #f7f9fd;
+    --atlas-search-border: #e3e8f3;
+    --atlas-search-text: #{$tt_color_theme_text};
+    --atlas-search-placeholder: #{$tt_color_theme_text_muted};
+    --atlas-surface-sidebar: #071b83;
+    --atlas-sidebar-text: #e5eaff;
+    --atlas-sidebar-active: #ffffff;
+    --atlas-appsmenu-text: #e5eaff;
+    --atlas-text-primary: #{$tt_color_theme_text};
+    --atlas-text-muted: #{$tt_color_theme_text_muted};
+    --atlas-topbar-text: #{$tt_color_theme_text_muted};
+    --atlas-text-inverse: #f8fafc;
+    --atlas-border-color: #e3e8f3;
+    --atlas-hover-bg: #edf3ff;
+    --atlas-focus-ring: rgba(29, 78, 216, 0.26);
+    --atlas-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+    --atlas-radius-4: 4px;
+    --atlas-radius-6: 6px;
+    --atlas-radius-8: 8px;
+    --atlas-font-size-xs: 12px;
+    --atlas-font-size-sm: 13px;
+    --atlas-font-size-md: 14px;
+    --atlas-shell-sidebar-expanded: 224px;
+    --atlas-shell-sidebar-collapsed: 68px;
+    --atlas-shell-topbar-height: 52px;
+    --atlas-chatter-width: 360px;
+}

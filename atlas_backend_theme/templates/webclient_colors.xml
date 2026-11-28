@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Atlas Backend Theme -->
+
+<odoo>
+	
+    <!-- Inherit the webclient bootstrap to customize the browser's theme color -->
+    <template id="my_theme_webclient_bootstrap_colors" inherit_id="web.webclient_bootstrap">
+        <!-- Replace the standard theme-color meta tag with a dynamic one based on the color scheme -->
+        <xpath expr="//meta[@name='theme-color']" position="replace">
+            <t t-set="atlas_primary" t-value="request.env['ir.config_parameter'].sudo().get_str('atlas_backend_theme.color_theme_primary', '#1D4ED8')"/>
+            <meta name="theme-color" t-att-content="atlas_primary"/>
+        </xpath>
+    </template>
+    
+</odoo>

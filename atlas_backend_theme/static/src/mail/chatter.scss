@@ -1,0 +1,133 @@
+.o-mail-Form-chatter.o-aside {
+    position: relative;
+    background: var(--atlas-surface-raised);
+    border-left: 1px solid var(--atlas-border-color);
+    padding: 8px;
+    width: var(--atlas-chatter-width);
+    min-width: 300px;
+}
+
+.o-mail-Form-chatter.o-aside .o-mail-Chatter {
+    border: 1px solid var(--atlas-border-color);
+    border-radius: var(--atlas-radius-8);
+    background: #fff;
+    padding-top: 36px;
+}
+
+.o-mail-Form-chatter .o_atlas_chatter_toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+
+.o-mail-Form-chatter.o-aside .o_atlas_chatter_toolbar {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 4;
+}
+
+.o-mail-Form-chatter:not(.o-aside) .o_atlas_chatter_toolbar {
+    position: relative;
+    z-index: 4;
+    margin: 0 0 8px;
+}
+
+.o-mail-Form-chatter .o_atlas_chatter_width,
+.o-mail-Form-chatter .o_atlas_chatter_collapse {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--atlas-border-color);
+    border-radius: var(--atlas-radius-4);
+    background: var(--atlas-surface-raised);
+    color: var(--atlas-text-muted);
+    line-height: 1;
+    box-shadow: none;
+}
+
+.o-mail-Form-chatter .o_atlas_chatter_width:hover,
+.o-mail-Form-chatter .o_atlas_chatter_collapse:hover {
+    background: #eef3fb;
+    color: var(--atlas-text-primary);
+    border-color: #d8e1ef;
+}
+
+.o-mail-Form-chatter .o_atlas_chatter_width i,
+.o-mail-Form-chatter .o_atlas_chatter_collapse i {
+    font-size: 14px;
+    pointer-events: none;
+}
+
+@media (max-width: 767.98px) {
+    .o-mail-Form-chatter .o_atlas_chatter_width,
+    .o-mail-Form-chatter .o_atlas_chatter_collapse {
+        width: 40px;
+        height: 40px;
+    }
+
+    .o-mail-Form-chatter .o_atlas_chatter_width i,
+    .o-mail-Form-chatter .o_atlas_chatter_collapse i {
+        font-size: 16px;
+    }
+}
+
+.o-mail-Form-chatter.o-aside .tt_chatter_resize {
+    top: 0;
+    left: -3px;
+    bottom: 0;
+    z-index: 2;
+    width: 6px;
+    height: 100%;
+    cursor: col-resize;
+    position: absolute;
+}
+
+.o-mail-Form-chatter.o-aside .tt_chatter_resize::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 20%;
+    bottom: 20%;
+    width: 2px;
+    border-radius: 999px;
+    background: var(--atlas-border-color);
+}
+
+/* Collapsed: core mail uses flex-grow:1 + margin:0 auto on aside chatter, which keeps a
+   wide flex slot and centers the strip — leaves empty space. Pin size and kill growth. */
+.o-mail-Form-chatter.o-aside.o_atlas_chatter_collapsed {
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+    flex-basis: 52px !important;
+    align-self: stretch;
+    width: 52px !important;
+    min-width: 52px !important;
+    max-width: 52px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 8px 4px;
+}
+
+.o_form_view.o_xxl_form_view .o_form_sheet_bg:has(+ .o-mail-Form-chatter.o-aside.o_atlas_chatter_collapsed) {
+    flex: 1 1 auto !important;
+    min-width: 0;
+}
+
+.o-mail-Form-chatter.o-aside.o_atlas_chatter_collapsed .o-mail-Chatter {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.o-mail-Form-chatter.o-aside.o_atlas_chatter_collapsed .tt_chatter_resize {
+    display: none;
+}
+
+.o-mail-Form-chatter.o-aside.o_atlas_chatter_collapsed .o_atlas_chatter_width {
+    display: none;
+}

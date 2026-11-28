@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+  <t t-name="atlas_backend_theme.shell.UserMenu" t-inherit="web.UserMenu" t-inherit-mode="extension">
+    <xpath expr="//button" position="replace">
+      <button type="button" class="py-1 py-lg-0 o_atlas_user_toggle o-dropdown-toggle-custo" t-att-aria-label="this.userName">
+        <span class="o_atlas_user_block">
+          <img class="o_avatar o_user_avatar rounded" t-att-src="this.source" t-att-alt="this.userName"/>
+          <span class="o_atlas_user_text">
+            <span class="o_atlas_user_name" t-out="this.userName"/>
+            <span class="o_atlas_user_role" t-out="this.userRole"/>
+            <mark t-if="this.debugMode.isActive()" class="o_atlas_user_db d-block font-monospace text-truncate">
+              <i class="fa fa-database oi-small me-1" aria-hidden="true"/>
+              <t t-out="this.dbName"/>
+            </mark>
+          </span>
+          <i class="fa fa-angle-down o_atlas_user_chevron" aria-hidden="true"/>
+        </span>
+      </button>
+    </xpath>
+  </t>
+
+</templates>

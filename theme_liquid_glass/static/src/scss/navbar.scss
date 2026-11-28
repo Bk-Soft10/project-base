@@ -1,0 +1,132 @@
+.o_navbar {
+    @include glass-effect($glass-bg-light, $blur-heavy);
+    @include glass-border;
+    border-radius: $radius-pill;
+    margin: 14px;
+    padding: 12px;
+
+    &:hover {
+        background: $glass-bg-dark !important;
+        @include glass-border;
+    }
+}
+
+.o_main_navbar {
+    --NavBar-entry-backgroundColor: transparent !important;
+    --NavBar-entry-backgroundColor--hover: rgba(255, 255, 255, 0.1) !important;
+    --NavBar-entry-backgroundColor--focus: rgba(255, 255, 255, 0.1) !important;
+    --NavBar-entry-backgroundColor--active: rgba(255, 255, 255, 0.15) !important;
+
+    @include transparent-bg;
+    border-bottom: transparent !important;
+
+    .o_menu_sections,
+    .o_menu_systray {
+        background: transparent !important;
+
+        .o-dropdown,
+        .o_nav_entry,
+        .dropdown-toggle,
+        button {
+            background: transparent !important;
+            border-color: transparent !important;
+
+            &:hover,
+            &:focus,
+            &:active,
+            &.show {
+                background: rgba(255, 255, 255, 0.1) !important;
+                border-color: transparent !important;
+            }
+        }
+    }
+}
+
+.o_menu_systray {
+    --NavBar-entry-backgroundColor: transparent !important;
+    background: transparent !important;
+
+    .o_nav_entry,
+    .dropdown-toggle,
+    .btn,
+    button {
+        background: transparent !important;
+        border-color: transparent !important;
+
+        &:hover,
+        &:focus,
+        &:active,
+        &.show {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-color: transparent !important;
+        }
+    }
+}
+.o_app_menu_sidebar {
+    @include glass-effect($glass-bg-medium, $blur-heavy);
+    border-right: 1px solid $glass-border-light !important;
+    box-shadow: $shadow-heavy;
+    overflow-y: auto;
+    border-radius: 0 30px 30px 0;
+    color: $text-white;
+
+    .o_sidebar_topbar {
+        border-bottom: 1px solid $glass-border;
+        padding: 10px 15px;
+
+        .btn-primary {
+            @include glass-effect($glass-bg-light, $blur-light);
+            border: 1px solid $glass-border-light !important;
+            color: $text-white !important;
+        }
+
+        .o_sidebar_close {
+            color: $text-white !important;
+            transition: $transition-base;
+            &:hover {
+                transform: rotate(90deg);
+                color: $primary-color !important;
+            }
+        }
+    }
+
+    .o_burger_menu_content {
+        .o_app {
+            color: $text-white;
+            border-radius: $radius-md;
+            transition: $transition-base;
+            padding: 8px 12px;
+
+            &:hover {
+                background: $hover-bg !important;
+                transform: translateY(-2px);
+                box-shadow: $shadow-medium;
+            }
+
+            .o_app_icon {
+                filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+            }
+        }
+    }
+}
+
+.o_menu_toggle {
+    @include glass-effect($glass-bg-light, $blur-light);
+    @include glass-border;
+    color: white !important;
+    border-radius: $radius-sm;
+    transition: $transition-base;
+
+    .oi {
+        font-size: 18px;
+        color: white !important;
+    }
+
+    &:hover {
+        background: $hover-bg !important;
+        transform: scale(1.05);
+    }
+}
+
+
+

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t
+        t-name="atlas_backend_theme.shell.WebClient"
+        t-inherit="web.WebClient"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//t[contains(@t-if, 'fullscreen')]" position="replace">
+            <div class="o_atlas_shell" t-att-class="{'o_atlas_shell_fullscreen': this.state.fullscreen}">
+                <t t-if="!this.state.fullscreen">
+                    <AppsBar/>
+                </t>
+                <div class="o_atlas_shell_main">
+                    <t t-if="!this.state.fullscreen">
+                        <NavBar/>
+                    </t>
+                    <ActionContainer/>
+                    <MainComponentsContainer/>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="/t/ActionContainer" position="replace"/>
+        <xpath expr="/t/MainComponentsContainer" position="replace"/>
+    </t>
+
+</templates>

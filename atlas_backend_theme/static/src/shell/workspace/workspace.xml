@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="atlas_backend_theme.workspace.AtlasWorkspace">
+        <div class="o_atlas_workspace">
+            <section class="o_atlas_workspace_header">
+                <div class="o_atlas_workspace_breadcrumbs">
+                    <span class="is-current">Workspace</span>
+                    <i class="fa fa-angle-right" aria-hidden="true"/>
+                    <span>Dashboard</span>
+                </div>
+            </section>
+
+            <section class="o_atlas_workspace_section o_atlas_workspace_quick_section">
+                <div class="o_atlas_workspace_section_header">
+                    <h2>Quick Actions</h2>
+                    <button type="button" class="btn btn-link o_atlas_workspace_inline_link" t-on-click="() => this.openCommandPalette()">
+                        All commands
+                    </button>
+                </div>
+                <div t-if="this.quickActions.length" class="o_atlas_workspace_action_grid o_atlas_workspace_quick_actions">
+                    <t t-foreach="this.quickActions" t-as="quickAction" t-key="quickAction.key">
+                        <button type="button" class="o_atlas_workspace_action_card" t-on-click="() => this.openAction(quickAction.action)">
+                            <i
+                                class="fa o_atlas_workspace_action_icon o_atlas_symbol_icon"
+                                t-att-class="this.workspaceIconClass(quickAction.icon)"
+                                t-att-data-tone="quickAction.tone"
+                                aria-hidden="true"
+                            />
+                            <span class="o_atlas_workspace_action_copy">
+                                <span class="o_atlas_workspace_action_title" t-out="quickAction.title"/>
+                                <span class="o_atlas_workspace_action_subtitle" t-out="quickAction.subtitle"/>
+                            </span>
+                            <i class="fa fa-angle-right o_atlas_workspace_action_arrow" aria-hidden="true"/>
+                        </button>
+                    </t>
+                </div>
+                <div t-elif="this.state.loading" class="o_atlas_workspace_quick_loading">
+                    Loading available actions...
+                </div>
+                <div t-else="" class="o_atlas_workspace_inline_empty">
+                    No create actions are available for your current access rights.
+                </div>
+            </section>
+
+            <div t-if="this.state.loading" class="o_atlas_workspace_loading" role="status" aria-live="polite">
+                <i class="fa fa-refresh fa-spin" aria-hidden="true"/>
+                <span>Loading workspace data...</span>
+            </div>
+
+            <div t-else="" class="o_atlas_workspace_dashboard">
+                <div class="o_atlas_workspace_main">
+                    <div class="o_atlas_workspace_split_row">
+                    <section class="o_atlas_workspace_panel o_atlas_workspace_panel_my_work">
+                        <div class="o_atlas_workspace_panel_header">
+                            <div>
+                                <span class="o_atlas_workspace_panel_eyebrow">My Work</span>
+                                <h2>At a glance</h2>
+                            </div>
+                        </div>
+                        <div t-if="this.userCards.length" class="o_atlas_workspace_user_cards">
+                            <button
+                                t-foreach="this.userCards"
+                                t-as="card"
+                                t-key="card.key"
+                                type="button"
+                                class="o_atlas_workspace_user_card"
+                                t-on-click="() => this.openAction(card.action)"
+                            >
+                                <i
+                                    class="fa o_atlas_workspace_user_card_icon o_atlas_symbol_icon"
+                                    t-att-class="this.workspaceIconClass(card.icon)"
+                                    t-att-data-tone="card.tone"
+                                    aria-hidden="true"
+                                />
+                                <span class="o_atlas_workspace_user_card_content">
+                                    <span class="o_atlas_workspace_user_card_title" t-out="card.title"/>
+                                    <strong class="o_atlas_workspace_user_card_value" t-out="card.value"/>
+                                    <span class="o_atlas_workspace_user_card_subtitle" t-out="card.subtitle"/>
+                                </span>
+                            </button>
+                        </div>
+                        <div t-else="" class="o_atlas_workspace_inline_empty">
+                            No personal work counters are available for your installed apps.
+                        </div>
+                    </section>
+
+                    <section class="o_atlas_workspace_panel o_atlas_workspace_panel_activity_systray">
+                        <div class="o_atlas_workspace_panel_header">
+                            <div>
+                                <span class="o_atlas_workspace_panel_eyebrow">Activities</span>
+                                <h2>By document type</h2>
+                            </div>
+                        </div>
+                        <div
+                            t-if="!this.activityGroups.length"
+                            class="o_atlas_workspace_activity_groups o_atlas_workspace_activity_groups_empty_card"
+                        >
+                            <div class="o_atlas_workspace_activity_groups_empty_inner">
+                                <span t-out="this.activityGroupsEmptyMessage"/>
+                            </div>
+                        </div>
+                        <div t-else="" class="o_atlas_workspace_activity_groups">
+                            <t t-foreach="this.activityGroupsDashboard" t-as="group" t-key="group.id">
+                                <div class="o_atlas_workspace_activity_group">
+                                    <img
+                                        t-if="group.icon"
+                                        class="o_atlas_workspace_activity_group_icon"
+                                        t-att-src="group.icon"
+                                        t-att-alt="group.name"
+                                    />
+                                    <div t-else="" class="o_atlas_workspace_activity_group_icon o_atlas_workspace_activity_group_icon_fallback" aria-hidden="true">
+                                        <i class="fa fa-clock-o"/>
+                                    </div>
+                                    <div class="o_atlas_workspace_activity_group_body">
+                                        <button
+                                            type="button"
+                                            class="o_atlas_workspace_activity_group_title"
+                                            t-on-click="() => this.openActivityGroup(group)"
+                                            t-out="group.name"
+                                        />
+                                        <div class="o_atlas_workspace_activity_group_counts">
+                                            <button
+                                                type="button"
+                                                t-attf-class="o_atlas_workspace_activity_count #{group.overdue_count ? 'is-active' : 'is-muted'}"
+                                                t-on-click="() => this.openActivityGroup(group, 'overdue')"
+                                            >
+                                                <t t-out="group.overdue_count"/> Late
+                                            </button>
+                                            <button
+                                                type="button"
+                                                t-attf-class="o_atlas_workspace_activity_count #{group.today_count ? 'is-active' : 'is-muted'}"
+                                                t-on-click="() => this.openActivityGroup(group, 'today')"
+                                            >
+                                                <t t-out="group.today_count"/> Today
+                                            </button>
+                                            <span class="o_atlas_workspace_activity_count_spacer"/>
+                                            <button
+                                                type="button"
+                                                t-attf-class="o_atlas_workspace_activity_count #{group.planned_count ? 'is-active' : 'is-muted'}"
+                                                t-on-click="() => this.openActivityGroup(group, 'upcoming_all')"
+                                            >
+                                                <t t-out="group.planned_count"/> Future
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                        <button
+                            type="button"
+                            class="btn btn-link o_atlas_workspace_link o_atlas_workspace_activity_groups_footer"
+                            t-on-click="() => this.openMyActivitiesFromDashboard()"
+                        >
+                            View all activities
+                        </button>
+                    </section>
+                    </div>
+
+                    <div class="o_atlas_workspace_split_row o_atlas_workspace_discuss_status_row">
+                        <section
+                            class="o_atlas_workspace_panel o_atlas_workspace_panel_discuss_preview"
+                            t-att-aria-label="this.discussChatSectionTitle"
+                        >
+                            <div class="o_atlas_workspace_panel_header">
+                                <div>
+                                    <span class="o_atlas_workspace_panel_eyebrow" t-out="this.discussChatSectionTitle"/>
+                                    <h2 t-out="this.discussChatSectionSubtitle"/>
+                                </div>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-light o_atlas_workspace_discuss_open"
+                                    t-on-click="() => this.openDiscussApp()"
+                                >
+                                    <i class="fa fa-comments" aria-hidden="true"/>
+                                    <span t-out="this.discussOpenDiscussLabel"/>
+                                </button>
+                            </div>
+                            <div class="o_atlas_workspace_discuss_body">
+                                <div t-if="!this.discussChatPreview.length" class="o_atlas_workspace_inline_empty o_atlas_workspace_discuss_empty">
+                                    <span t-out="this.discussChatEmptyText"/>
+                                </div>
+                                <ul t-else="" class="o_atlas_workspace_discuss_list">
+                                    <t t-foreach="this.discussChatPreview" t-as="chat" t-key="chat.id + '_' + chat.message_id">
+                                        <li class="o_atlas_workspace_discuss_item">
+                                            <button
+                                                type="button"
+                                                class="o_atlas_workspace_discuss_row"
+                                                t-on-click="() => this.openDiscussChatPreview(chat)"
+                                            >
+                                                <span class="o_atlas_workspace_discuss_top">
+                                                    <span class="o_atlas_workspace_discuss_channel text-truncate">
+                                                        <i t-if="chat.channel_type === 'chat'" class="fa fa-fw fa-user o_atlas_workspace_discuss_type" aria-hidden="true"/>
+                                                        <i t-elif="chat.channel_type === 'group'" class="fa fa-fw fa-users o_atlas_workspace_discuss_type" aria-hidden="true"/>
+                                                        <i t-else="" class="fa fa-fw fa-hashtag o_atlas_workspace_discuss_type" aria-hidden="true"/>
+                                                        <span class="text-truncate" t-out="chat.title"/>
+                                                    </span>
+                                                    <span t-if="chat.unread" class="o_atlas_workspace_discuss_unread" t-out="chat.unread > 99 ? '99+' : chat.unread"/>
+                                                </span>
+                                                <span class="o_atlas_workspace_discuss_meta">
+                                                    <span class="o_atlas_workspace_discuss_author text-truncate" t-out="chat.author"/>
+                                                    <span t-if="chat.date_label" class="o_atlas_workspace_discuss_time" t-out="chat.date_label"/>
+                                                </span>
+                                                <span class="o_atlas_workspace_discuss_preview text-truncate" t-out="chat.preview"/>
+                                            </button>
+                                        </li>
+                                    </t>
+                                </ul>
+                                <div t-if="this.discussChatPreview.length" class="o_atlas_workspace_discuss_footer">
+                                    <p t-if="this.discussChatSeeAllHint" class="o_atlas_workspace_discuss_footer_hint" t-out="this.discussChatSeeAllHint"/>
+                                    <button
+                                        type="button"
+                                        class="btn btn-link o_atlas_workspace_link o_atlas_workspace_discuss_footer_link"
+                                        t-on-click="() => this.openDiscussApp()"
+                                    >
+                                        <span t-out="this.discussOpenDiscussLabel"/>
+                                        <i class="fa fa-angle-right o_atlas_workspace_discuss_footer_chev" aria-hidden="true"/>
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section
+                            class="o_atlas_workspace_panel o_atlas_workspace_panel_activity_open_status"
+                            t-att-aria-label="this.activityDonutTitle"
+                        >
+                            <div class="o_atlas_workspace_panel_header">
+                                <div>
+                                    <span class="o_atlas_workspace_panel_eyebrow" t-out="this.activityDonutTitle"/>
+                                    <h2 t-out="this.activityDonutPanelSubtitle"/>
+                                </div>
+                            </div>
+                            <div
+                                class="o_atlas_workspace_activity_charts"
+                                role="group"
+                                t-att-aria-label="this.activityChartSummary"
+                            >
+                                <p class="visually-hidden" aria-live="polite" t-out="this.activityChartSummary"/>
+                                <div class="o_atlas_workspace_activity_chart o_atlas_workspace_activity_chart--doughnut">
+                                    <canvas t-ref="this.atlasActivityChartDoughnutRef" aria-hidden="true"/>
+                                </div>
+                                <div class="o_atlas_workspace_activity_chart o_atlas_workspace_activity_chart--bar">
+                                    <canvas t-ref="this.atlasActivityChartBarRef" aria-hidden="true"/>
+                                </div>
+                                <button
+                                    type="button"
+                                    class="btn btn-link o_atlas_workspace_link o_atlas_workspace_activity_charts_open"
+                                    t-on-click="() => this.openMyActivitiesFromDashboard()"
+                                >
+                                    <span t-out="this.activityDonutOpenTitle"/>
+                                    <i class="fa fa-angle-right o_atlas_workspace_activity_charts_open_chev" aria-hidden="true"/>
+                                </button>
+                            </div>
+                        </section>
+                    </div>
+
+                    <section t-if="this.showFinance" class="o_atlas_workspace_panel o_atlas_workspace_panel_revenue o_atlas_workspace_panel_revenue_solo">
+                        <div class="o_atlas_workspace_panel_header">
+                            <div>
+                                <span class="o_atlas_workspace_panel_eyebrow" t-out="this.summary.title"/>
+                                <strong class="o_atlas_workspace_metric_value" t-out="this.formatMoney(this.summary.amount)"/>
+                            </div>
+                            <div class="o_atlas_workspace_metric_meta">
+                                <span class="o_atlas_workspace_delta_chip" t-att-class="this.summary.delta_pct and this.summary.delta_pct &lt; 0 ? 'is-negative' : ''" t-out="this.formatDelta(this.summary.delta_pct)"/>
+                            </div>
+                        </div>
+                        <div class="o_atlas_workspace_chart" role="img" t-att-aria-label="this.revenueChartSummary">
+                            <t t-foreach="this.revenueBars" t-as="bar" t-key="bar.key">
+                                <div class="o_atlas_workspace_chart_col">
+                                    <span class="o_atlas_workspace_chart_bar" t-att-class="bar.isCurrent ? 'is-current' : ''" t-att-style="'height: ' + bar.height + '%'"/>
+                                    <small t-out="bar.label"/>
+                                </div>
+                            </t>
+                        </div>
+                        <button t-if="this.summary.action" type="button" class="btn btn-link o_atlas_workspace_link" t-on-click="() => this.openAction(this.summary.action)">
+                            Open revenue records
+                        </button>
+                    </section>
+                </div>
+
+                <aside class="o_atlas_workspace_sidebar">
+                    <section class="o_atlas_workspace_panel o_atlas_workspace_panel_side">
+                        <div class="o_atlas_workspace_panel_header">
+                            <div>
+                                <span class="o_atlas_workspace_panel_eyebrow">Team Activity</span>
+                            </div>
+                            <div class="o_atlas_workspace_activity_switch">
+                                <button
+                                    type="button"
+                                    class="o_atlas_workspace_activity_switch_btn"
+                                    t-att-class="this.state.activityScope === 'my' ? 'is-active' : ''"
+                                    t-att-aria-pressed="this.state.activityScope === 'my'"
+                                    t-on-click="() => this.setActivityScope('my')"
+                                >My Activities</button>
+                                <button
+                                    type="button"
+                                    class="o_atlas_workspace_activity_switch_btn"
+                                    t-att-class="this.state.activityScope === 'team' ? 'is-active' : ''"
+                                    t-att-aria-pressed="this.state.activityScope === 'team'"
+                                    t-on-click="() => this.setActivityScope('team')"
+                                >Team</button>
+                            </div>
+                        </div>
+                        <div t-if="this.activeActivities.length" class="o_atlas_workspace_timeline_scroll">
+                            <div class="o_atlas_workspace_timeline">
+                            <t t-foreach="this.activeActivitiesDashboard" t-as="activity" t-key="activity.id">
+                                <button
+                                    t-if="activity.action"
+                                    type="button"
+                                    class="o_atlas_workspace_timeline_item o_atlas_workspace_feed_item_button"
+                                    t-att-class="activity.state === 'overdue' ? 'is-overdue' : ''"
+                                    t-on-click="() => this.openAction(activity.action)"
+                                >
+                                    <div class="o_atlas_workspace_timeline_marker">
+                                        <i t-att-class="'fa ' + activity.icon" aria-hidden="true"/>
+                                    </div>
+                                    <div class="o_atlas_workspace_timeline_body">
+                                        <div class="o_atlas_workspace_timeline_head">
+                                            <strong t-out="activity.title"/>
+                                            <span t-out="activity.meta"/>
+                                        </div>
+                                        <p t-out="activity.description"/>
+                                    </div>
+                                </button>
+                                <div t-else="" class="o_atlas_workspace_timeline_item" t-att-class="activity.state === 'overdue' ? 'is-overdue' : ''">
+                                    <div class="o_atlas_workspace_timeline_marker">
+                                        <i t-att-class="'fa ' + activity.icon" aria-hidden="true"/>
+                                    </div>
+                                    <div class="o_atlas_workspace_timeline_body">
+                                        <div class="o_atlas_workspace_timeline_head">
+                                            <strong t-out="activity.title"/>
+                                            <span t-out="activity.meta"/>
+                                        </div>
+                                        <p t-out="activity.description"/>
+                                    </div>
+                                </div>
+                            </t>
+                            </div>
+                        </div>
+                        <div
+                            t-else=""
+                            class="o_atlas_workspace_activity_groups o_atlas_workspace_activity_groups_empty_card o_atlas_workspace_activity_groups_empty_card--side"
+                        >
+                            <div class="o_atlas_workspace_activity_groups_empty_inner">
+                                <span t-out="this.teamActivityEmptyMessage"/>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="o_atlas_workspace_insight o_atlas_workspace_insight_sidebar">
+                        <span class="o_atlas_workspace_panel_eyebrow">Workspace Insight</span>
+                        <div class="o_atlas_workspace_insight_mix">
+                            <div class="o_atlas_workspace_insight_mix_head">
+                                <span t-out="this.workspaceInsightMixTitle"/>
+                            </div>
+                            <div class="o_atlas_workspace_insight_mix_bars">
+                                <t t-foreach="this.workspaceInsightMixBars" t-as="seg" t-key="seg.key">
+                                    <div class="o_atlas_workspace_insight_mix_col">
+                                        <div class="o_atlas_workspace_insight_mix_track">
+                                            <span
+                                                class="o_atlas_workspace_insight_mix_bar"
+                                                t-att-class="seg.barClass"
+                                                t-att-style="'height: ' + seg.heightPct + '%'"
+                                            />
+                                        </div>
+                                        <strong t-out="seg.value"/>
+                                        <small t-out="seg.label"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                        <p class="o_atlas_workspace_insight_caption" t-out="this.workspaceInsightCaption"/>
+                        <div t-if="this.showFinance and this.workspaceInsightFinanceBars.length" class="o_atlas_workspace_insight_spark">
+                            <div class="o_atlas_workspace_insight_mix_head">
+                                <span t-out="this.workspaceInsightFinanceTitle"/>
+                            </div>
+                            <div class="o_atlas_workspace_insight_spark_bars">
+                                <t t-foreach="this.workspaceInsightFinanceBars" t-as="bar" t-key="bar.key">
+                                    <div class="o_atlas_workspace_insight_spark_col">
+                                        <div class="o_atlas_workspace_insight_spark_track">
+                                            <span
+                                                class="o_atlas_workspace_insight_spark_bar"
+                                                t-att-class="bar.isCurrent ? 'is-current' : ''"
+                                                t-att-style="'height: ' + bar.height + '%'"
+                                            />
+                                        </div>
+                                        <small t-out="bar.label"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </section>
+                </aside>
+
+                <section class="o_atlas_workspace_panel o_atlas_workspace_panel_recent_hub o_atlas_workspace_recent_hub_full">
+                    <div class="o_atlas_workspace_panel_header">
+                        <div>
+                            <span class="o_atlas_workspace_panel_eyebrow">Recent</span>
+                            <h2>Across your apps</h2>
+                        </div>
+                    </div>
+                    <div t-if="!this.recentDocumentGroups.length" class="o_atlas_workspace_inline_empty">
+                        No document modules are available for your user (install Sales, Purchase, Inventory, Accounting, CRM, or Project).
+                    </div>
+                    <div t-else="" class="o_atlas_workspace_recent_hub_grid">
+                        <article
+                            t-foreach="this.recentDocumentGroups"
+                            t-as="docGroup"
+                            t-key="docGroup.key"
+                            t-attf-class="o_atlas_workspace_recent_doc_card o_atlas_workspace_recent_doc_card--#{docGroup.key}"
+                        >
+                            <header class="o_atlas_workspace_recent_doc_card_head">
+                                <span class="o_atlas_workspace_recent_doc_icon" t-att-data-tone="docGroup.tone" aria-hidden="true">
+                                    <i t-att-class="'fa fa-fw ' + (docGroup.fa_icon || 'fa-folder-o')"/>
+                                </span>
+                                <div class="o_atlas_workspace_recent_doc_head_text">
+                                    <h3 class="o_atlas_workspace_recent_doc_title" t-out="docGroup.label"/>
+                                </div>
+                                <button
+                                    t-if="docGroup.list_action"
+                                    type="button"
+                                    class="btn btn-sm btn-light o_atlas_workspace_recent_doc_seeall"
+                                    t-on-click="() => this.openAction(docGroup.list_action)"
+                                >
+                                    See all
+                                </button>
+                            </header>
+                            <ul class="o_atlas_workspace_recent_doc_list">
+                                <t t-foreach="docGroup.items" t-as="rec" t-key="rec.key">
+                                    <li class="o_atlas_workspace_recent_doc_row">
+                                        <button type="button" class="o_atlas_workspace_recent_doc_link" t-on-click="() => this.openAction(rec.action)">
+                                            <span class="o_atlas_workspace_recent_doc_name" t-out="rec.title"/>
+                                            <span class="o_atlas_workspace_recent_doc_meta" t-out="rec.subtitle"/>
+                                        </button>
+                                    </li>
+                                </t>
+                            </ul>
+                            <p t-if="!docGroup.items.length" class="o_atlas_workspace_recent_doc_empty">Nothing recent here yet.</p>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <button
+                type="button"
+                class="o_atlas_workspace_fab"
+                t-on-click="() => this.openCommandPalette()"
+                aria-label="Open command palette"
+            >
+                <i class="fa fa-search" aria-hidden="true"/>
+            </button>
+        </div>
+    </t>
+
+</templates>

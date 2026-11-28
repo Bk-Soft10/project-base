@@ -1,0 +1,256 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <record id="view_muqeem_request_list" model="ir.ui.view">
+        <field name="name">muqeem.request.list</field>
+        <field name="model">muqeem.request</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'done'" decoration-danger="state in ('failed', 'refused')" decoration-muted="state == 'draft'" decoration-info="state in ('to_approve', 'approved')">
+                <field name="name"/>
+                <field name="service"/>
+                <field name="employee_id" optional="show"/>
+                <field name="iqama_number" optional="show"/>
+                <field name="border_number" optional="hide"/>
+                <field name="result_visa_number" optional="show"/>
+                <field name="result_reference" optional="hide"/>
+                <field name="sent_date" optional="show"/>
+                <field name="user_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="is_sandbox" optional="show"/>
+                <field name="approver_id" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state in ('failed', 'refused')" decoration-info="state in ('to_approve', 'approved')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_muqeem_request_form" model="ir.ui.view">
+        <field name="name">muqeem.request.form</field>
+        <field name="model">muqeem.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit for Approval" class="btn-primary" invisible="state != 'draft' or not self_service"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="not can_approve" confirm="Approve this request and send it to Muqeem (Jawazat)?"/>
+                    <button name="action_refuse" type="object" string="Refuse" invisible="not can_approve"/>
+                    <button name="action_send" type="object" string="Send to Muqeem" class="btn-primary" groups="dh_muqeem.group_muqeem_user" invisible="state not in ('draft', 'approved') or (self_service and state == 'draft')" confirm="This will submit the transaction to Muqeem (Jawazat). Continue?"/>
+                    <button name="action_reset_draft" type="object" string="Withdraw" invisible="not can_withdraw"/>
+                    <button name="action_reset_draft" type="object" string="Back to Draft" invisible="state not in ('failed', 'refused')"/>
+                    <button name="action_download" type="object" string="Download PDF" icon="fa-download" invisible="not attachment_id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,to_approve,approved,done"/>
+                </header>
+                <sheet>
+                    <field name="personal_data_purged" invisible="1"/>
+                    <div class="alert alert-secondary" role="status" invisible="not personal_data_purged">
+                        Personal data of this request was cleared (retention period or erasure request). The audit trail is kept.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <widget name="web_ribbon" title="Sandbox" bg_color="text-bg-warning" invisible="not is_sandbox"/>
+                    <field name="is_sandbox" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="self_service" invisible="1"/>
+                    <field name="can_approve" invisible="1"/>
+                    <field name="can_withdraw" invisible="1"/>
+                    <div class="alert alert-info" role="alert" invisible="state != 'to_approve'">
+                        Waiting for approval. The approver has a to-do and the employee is notified of the decision.
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="state != 'refused'">
+                        <strong>Refused: </strong><field name="refuse_reason" nolabel="1" class="d-inline"/>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="state != 'failed'">
+                        <strong>Muqeem error: </strong><field name="error_message" nolabel="1" class="d-inline"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="service" readonly="state != 'draft'"/>
+                            <field name="employee_id" readonly="state != 'draft' or self_service" invisible="service in ('rpt_active', 'rpt_services')"/>
+                            <field name="needs_iqama" invisible="1"/>
+                            <field name="needs_border" invisible="1"/>
+                            <field name="iqama_number" invisible="not needs_iqama" required="needs_iqama" readonly="state != 'draft'" placeholder="2XXXXXXXXX"/>
+                            <field name="border_number" invisible="not needs_border" required="needs_border" readonly="state != 'draft'" placeholder="3/4/5XXXXXXXXX"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="user_id"/>
+                            <field name="approver_id" invisible="not self_service or state not in ('to_approve', 'refused')"/>
+                            <field name="approved_by_id" invisible="not approved_by_id"/>
+                            <field name="approval_date" invisible="not approval_date"/>
+                            <field name="sent_date"/>
+                        </group>
+                    </group>
+
+                    <group string="Parameters" invisible="service in ('fe_issue', 'occ_check', 'occ_change', 'iqama_replace', 'iqama_drop', 'visit_extend')">
+                        <!-- exit re-entry -->
+                        <group invisible="service not in ('er_issue', 'er_extend', 'er_cancel', 'er_reprint', 'fe_cancel')">
+                            <field name="visa_number" invisible="service not in ('er_extend', 'er_cancel', 'er_reprint', 'fe_cancel')" required="service in ('er_extend', 'er_cancel', 'er_reprint', 'fe_cancel')" readonly="state != 'draft'"/>
+                            <field name="visa_type" invisible="service not in ('er_issue', 'er_extend')" readonly="state != 'draft'"/>
+                            <field name="duration_mode" widget="radio" invisible="service not in ('er_issue', 'er_extend')" readonly="state != 'draft'"/>
+                            <field name="visa_duration" invisible="service not in ('er_issue', 'er_extend') or duration_mode != 'duration'" readonly="state != 'draft'"/>
+                            <field name="return_before" placeholder="1449-12-12" invisible="service not in ('er_issue', 'er_extend') or duration_mode != 'return_before'" readonly="state != 'draft'"/>
+                        </group>
+                        <!-- iqama issue / FE probation -->
+                        <group invisible="service not in ('iqama_issue', 'fe_probation', 'iqama_renew', 'iqama_transfer')">
+                            <field name="iqama_duration" invisible="service not in ('iqama_issue', 'iqama_renew')" required="service in ('iqama_issue', 'iqama_renew')" readonly="state != 'draft'"/>
+                            <field name="new_sponsor_id" invisible="service != 'iqama_transfer'" required="service == 'iqama_transfer'" readonly="state != 'draft'"/>
+                            <field name="birth_country_id" invisible="service not in ('iqama_issue', 'fe_probation')" required="service in ('iqama_issue', 'fe_probation')" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="marital_status_id" invisible="service not in ('iqama_issue', 'fe_probation')" required="service in ('iqama_issue', 'fe_probation')" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="passport_issue_city_id" invisible="service not in ('iqama_issue', 'fe_probation')" required="service in ('iqama_issue', 'fe_probation')" readonly="state != 'draft'" options="{'no_create': True}"/>
+                        </group>
+                        <group invisible="service not in ('iqama_issue', 'fe_probation', 'name_update')">
+                            <field name="tr_first_name" required="service in ('iqama_issue', 'fe_probation', 'name_update')" readonly="state != 'draft'"/>
+                            <field name="tr_father_name" readonly="state != 'draft'"/>
+                            <field name="tr_grandfather_name" readonly="state != 'draft'"/>
+                            <field name="tr_family_name" required="service in ('iqama_issue', 'fe_probation', 'name_update')" readonly="state != 'draft'"/>
+                        </group>
+                        <!-- missing iqama -->
+                        <group invisible="service != 'iqama_missing'">
+                            <field name="missing_country_id" required="service == 'iqama_missing'" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="missing_city_id" required="service == 'iqama_missing'" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="missing_date" required="service == 'iqama_missing'" readonly="state != 'draft'"/>
+                        </group>
+                        <!-- passport -->
+                        <group invisible="service not in ('passport_extend', 'passport_renew')">
+                            <field name="passport_number" required="service in ('passport_extend', 'passport_renew')" readonly="state != 'draft'"/>
+                            <field name="new_passport_number" invisible="service != 'passport_renew'" required="service == 'passport_renew'" readonly="state != 'draft'"/>
+                            <field name="new_passport_issue_date" invisible="service != 'passport_renew'" required="service == 'passport_renew'" readonly="state != 'draft'"/>
+                            <field name="new_passport_expiry_date" required="service in ('passport_extend', 'passport_renew')" readonly="state != 'draft'"/>
+                            <field name="new_passport_issue_location_id" invisible="service != 'passport_renew'" required="service == 'passport_renew'" readonly="state != 'draft'" options="{'no_create': True}"/>
+                        </group>
+                        <!-- reports -->
+                        <group invisible="service not in ('rpt_muqeem', 'rpt_visitor', 'rpt_active', 'rpt_travel', 'rpt_services')">
+                            <field name="print_new" invisible="service not in ('rpt_muqeem', 'rpt_visitor')" readonly="state != 'draft'"/>
+                            <field name="language" invisible="service not in ('rpt_muqeem', 'rpt_visitor')" readonly="state != 'draft'"/>
+                            <field name="moi_number" invisible="service != 'rpt_active'" required="service == 'rpt_active'" readonly="state != 'draft'"/>
+                            <field name="with_dependents" invisible="service != 'rpt_active'" readonly="state != 'draft'"/>
+                            <field name="id_type" invisible="service != 'rpt_travel'" readonly="state != 'draft'"/>
+                            <field name="date_from" invisible="service not in ('rpt_travel', 'rpt_services')" required="service == 'rpt_travel'" readonly="state != 'draft'"/>
+                            <field name="date_to" invisible="service not in ('rpt_travel', 'rpt_services')" required="service == 'rpt_travel'" readonly="state != 'draft'"/>
+                            <field name="report_user" invisible="service != 'rpt_services'" readonly="state != 'draft'"/>
+                            <field name="operator_id" invisible="service != 'rpt_services'" readonly="state != 'draft'"/>
+                            <field name="page_size" invisible="service != 'rpt_services'" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+
+                    <group string="Result" invisible="state != 'done'">
+                        <group>
+                            <field name="result_visa_number" invisible="not result_visa_number"/>
+                            <field name="result_reference" invisible="not result_reference"/>
+                            <field name="attachment_id" invisible="1"/>
+                            <field name="attachment_name" invisible="1"/>
+                            <field name="attachment_datas" filename="attachment_name" invisible="not attachment_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Result Details" name="result" invisible="not result_summary">
+                            <field name="result_summary" nolabel="1"/>
+                        </page>
+                        <page string="Technical" name="technical" groups="dh_muqeem.group_muqeem_manager">
+                            <group>
+                                <field name="http_status"/>
+                            </group>
+                            <label for="request_json"/>
+                            <field name="request_json" widget="code" options="{'mode': 'javascript'}"/>
+                            <label for="response_json"/>
+                            <field name="response_json" widget="code" options="{'mode': 'javascript'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_muqeem_request_search" model="ir.ui.view">
+        <field name="name">muqeem.request.search</field>
+        <field name="model">muqeem.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="iqama_number"/>
+                <field name="border_number"/>
+                <field name="result_visa_number"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="to_approve" string="Waiting Approval" domain="[('state', '=', 'to_approve')]"/>
+                <filter name="approved" string="Approved, Not Sent" domain="[('state', '=', 'approved')]"/>
+                <filter name="refused" string="Refused" domain="[('state', '=', 'refused')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+                <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                <separator/>
+                <filter name="my" string="My Requests" domain="[('user_id', '=', uid)]"/>
+                <filter name="self_service" string="Employee Requests" domain="[('self_service', '=', True)]"/>
+                <filter name="to_approve_me" string="To Approve by Me" domain="[('state', '=', 'to_approve'), ('approver_id', '=', uid)]"/>
+                <filter name="sandbox" string="Sandbox" domain="[('is_sandbox', '=', True)]"/>
+                <filter name="production" string="Production" domain="[('is_sandbox', '=', False)]"/>
+                <group>
+                    <filter name="group_service" string="Service" context="{'group_by': 'service'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_muqeem_request" model="ir.actions.act_window">
+        <field name="name">Muqeem Requests</field>
+        <field name="res_model">muqeem.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_muqeem_request_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a Muqeem request</p>
+            <p>Issue exit re-entry and final exit visas, renew iqamas, update passports and print Muqeem reports.</p>
+        </field>
+    </record>
+
+    <record id="action_muqeem_my_request" model="ir.actions.act_window">
+        <field name="name">My Muqeem Requests</field>
+        <field name="res_model">muqeem.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('employee_user_id', '=', uid)]</field>
+        <field name="context">{'default_self_service': True}</field>
+        <field name="search_view_id" ref="view_muqeem_request_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Request a Muqeem service</p>
+            <p>Ask for an exit re-entry visa, a passport update or a Muqeem report. Your manager approves it, then you get the result here.</p>
+        </field>
+    </record>
+
+    <record id="action_muqeem_to_approve" model="ir.actions.act_window">
+        <field name="name">Muqeem Requests to Approve</field>
+        <field name="res_model">muqeem.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('self_service', '=', True)]</field>
+        <field name="context">{'search_default_to_approve': 1}</field>
+        <field name="search_view_id" ref="view_muqeem_request_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing to approve</p>
+            <p>Muqeem requests from your team appear here when they need your approval.</p>
+        </field>
+    </record>
+
+    <record id="view_muqeem_request_refuse_form" model="ir.ui.view">
+        <field name="name">muqeem.request.refuse.form</field>
+        <field name="model">muqeem.request.refuse</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="request_id" invisible="1"/>
+                <group>
+                    <field name="reason" placeholder="Tell the employee why the request was refused"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Refuse" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_muqeem_report_request" model="ir.actions.act_window">
+        <field name="name">Muqeem Reports</field>
+        <field name="res_model">muqeem.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('service', 'like', 'rpt_')]</field>
+        <field name="context">{'default_service': 'rpt_muqeem'}</field>
+        <field name="search_view_id" ref="view_muqeem_request_search"/>
+    </record>
+</odoo>

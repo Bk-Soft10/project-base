@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_muqeem_request_user,muqeem.request user,muqeem.request,dh_muqeem.group_muqeem_user,cru,
+access_muqeem_request_manager,muqeem.request manager,muqeem.request,dh_muqeem.group_muqeem_manager,crud,
+access_muqeem_lookup_user,muqeem.lookup user,muqeem.lookup,dh_muqeem.group_muqeem_user,r,
+access_muqeem_lookup_manager,muqeem.lookup manager,muqeem.lookup,dh_muqeem.group_muqeem_manager,crud,
+muqeem_request_company_rule,Muqeem request: multi-company,muqeem.request,,crud,"[('company_id', 'in', company_ids)]"
+access_muqeem_request_employee,muqeem.request employee,muqeem.request,base.group_user,cru,"['|', ('employee_user_id', '=', user.id), ('approver_id', '=', user.id)]"
+access_muqeem_lookup_employee,muqeem.lookup employee,muqeem.lookup,base.group_user,r,
+access_muqeem_request_refuse,muqeem.request.refuse,muqeem.request.refuse,base.group_user,crud,
+access_muqeem_activation_wizard,muqeem.activation.wizard,muqeem.activation.wizard,dh_muqeem.group_muqeem_user,crud,

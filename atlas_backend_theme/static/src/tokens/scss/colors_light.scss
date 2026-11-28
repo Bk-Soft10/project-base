@@ -1,0 +1,58 @@
+// Atlas Backend Theme
+// This file defines the color palette for the Light Theme.
+
+// Core brand and primary colors.
+$tt_color_brand: #243742;
+$tt_color_primary: #5D8DA8;
+
+// Status colors (Success, Info, Warning, Danger).
+$tt_color_success: #28A745;
+$tt_color_info: #17A2B8;
+$tt_color_warning: #FFAC00;
+$tt_color_danger: #DC3545;
+
+// Overriding standard Odoo color variables with theme colors.
+$o-community-color: $tt-color-brand;
+$o-enterprise-color: $tt-color-brand;
+$o-enterprise-action-color: $tt-color-primary;
+
+$o-brand-odoo: $tt-color-brand;
+$o-brand-primary: $tt-color-primary;
+
+$o-success: $tt-color-success;
+$o-info: $tt-color-info;
+$o-warning: $tt-color-warning;
+$o-danger: $tt-color-danger;
+
+// Mapping theme colors to Odoo's text color map.
+$o-theme-text-colors: (
+    "primary": $tt-color-brand,
+    "success": $o-success,
+    "info": $o-info,
+    "warning": $o-warning,
+    "danger": $o-danger,
+);
+
+:root,
+.o_web_client {
+    --atlas-primary: #1d4ed8;
+    --atlas-search-surface: #f7f9fd;
+    --atlas-search-border: #e3e8f3;
+    --atlas-search-text: #0f172a;
+    --atlas-search-placeholder: #6f7d95;
+    --atlas-surface-sidebar: #ffffff;
+    --atlas-sidebar-text: #334155;
+    --atlas-sidebar-active: #1d4ed8;
+    --atlas-appsmenu-text: #334155;
+    --atlas-text-primary: #0f172a;
+    --atlas-text-muted: #6f7d95;
+    --atlas-topbar-text: #6f7d95;
+    --atlas-text-inverse: #f8fafc;
+    --atlas-border-color: #e3e8f3;
+    --atlas-hover-bg: #edf3ff;
+    --atlas-focus-ring: rgba(29, 78, 216, 0.26);
+    --atlas-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+    --atlas-radius-4: 4px;
+    --atlas-radius-6: 6px;
+    --atlas-radius-8: 8px;
+}

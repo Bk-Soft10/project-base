@@ -1,0 +1,111 @@
+// Atlas Backend Theme
+// This file contains styles for the Apps Menu (the full-screen app launcher).
+
+.o_navbar_apps_menu .dropdown-toggle {
+	padding: 0px 14px !important;
+}
+	
+// The main container for the apps menu dropdown.
+// Use CSS Grid so tiles stay a single block (flex + % widths left huge empty bands on wide screens).
+.o_atlas_apps_menu.dropdown-menu {
+	display: grid !important;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 18px 14px;
+	align-content: start;
+	justify-items: center;
+	padding: 24px clamp(16px, 5vw, 96px);
+    right: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    max-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border: none;
+    border-radius: 0;
+	user-select: none;
+    margin-top: 0 !important;
+	margin-bottom: 0 !important;
+    // Default launcher surface (no per-company image).
+    background-color: #f1f5f9;
+    background-image: linear-gradient(
+        165deg,
+        color-mix(in srgb, #f8fafc 88%, #e2e8f0) 0%,
+        color-mix(in srgb, #eff6ff 70%, #e0e7ff) 48%,
+        #f8fafc 100%
+    );
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+
+	@include media-breakpoint-up(sm) {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	@include media-breakpoint-up(md) {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+
+	@include media-breakpoint-up(lg) {
+		padding-left: clamp(24px, 8vw, 160px);
+		padding-right: clamp(24px, 8vw, 160px);
+	}
+
+    // Individual app icon container.
+	.o_app {
+		width: 100%;
+		max-width: 132px;
+		margin-top: 0;
+		background: none !important;
+
+	   	> a {
+		    display: flex;
+		    align-items: center;
+		    flex-direction: column;
+            .o_atlas_app_symbol {
+                width: 100%;
+                max-width: 70px;
+                min-height: 70px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #2563eb;
+                transition: transform ease-in 0.1s;
+                font-size: 30px;
+            }
+	   		.o_atlas_app_icon {
+			    width: 100%;
+			    padding: 10px;
+			    max-width: 70px;
+			    border-radius: 0.375rem;
+			    background-color: $white;
+			    transform-origin: center bottom;
+			    transition: box-shadow ease-in 0.1s, transform ease-in 0.1s;
+			    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2), 0 4px 4px rgba(0, 0, 0, 0.02);
+			}
+
+	   		.o_atlas_app_name {
+				color: var(--atlas-appsmenu-text);
+			}
+	   	}
+
+        // Hover effect for app icons.
+	    &:hover {
+            .o_atlas_app_symbol {
+                transform: translateY(-2px);
+            }
+			.o_atlas_app_icon {
+			    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2), 0 8px 8px rgba(0, 0, 0, 0.03);
+    			transform: translateY(-2px);
+			}
+	    }
+	}
+}
+
+.o_atlas_app_symbol[data-tone="finance"] { color: #1d4ed8; }
+.o_atlas_app_symbol[data-tone="blue"] { color: #2563eb; }
+.o_atlas_app_symbol[data-tone="indigo"] { color: #4f46e5; }
+.o_atlas_app_symbol[data-tone="sky"] { color: #0284c7; }
+.o_atlas_app_symbol[data-tone="teal"] { color: #0f766e; }
+.o_atlas_app_symbol[data-tone="violet"] { color: #7c3aed; }
+.o_atlas_app_symbol[data-tone="cyan"] { color: #0891b2; }
+.o_atlas_app_symbol[data-tone="slate"] { color: #475569; }

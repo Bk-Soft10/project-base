@@ -1,0 +1,270 @@
+.o_atlas_shell .o_control_panel {
+    background: transparent;
+    border-bottom: 0;
+    padding: 6px 0 10px;
+
+    /* Breadcrumbs section layout */
+    .o_control_panel_breadcrumbs {
+        display: flex;
+        align-items: center;
+        gap: 12px !important;
+        min-width: 0;
+        flex-wrap: nowrap;
+    }
+
+    .o_breadcrumb {
+        min-width: 0;
+
+        /* Single level breadcrumbs (e.g. List / Kanban / Dashboard: "My Activities [⋮]") */
+        &:not(:has(.breadcrumb)) {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Multi-level breadcrumbs (e.g. Form view: "Workspace" \n "New [⋮]") */
+        &:has(.breadcrumb) {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2px;
+        }
+    }
+
+    .breadcrumb {
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none;
+        font-size: 11px !important;
+        font-weight: 500;
+        line-height: 1.2;
+        color: var(--atlas-text-muted, #64748b);
+
+        .breadcrumb-item a {
+            color: var(--atlas-text-muted, #64748b);
+            text-decoration: none;
+            transition: color 120ms ease;
+
+            &:hover {
+                color: var(--atlas-primary, #6366f1);
+            }
+        }
+    }
+
+    .o_last_breadcrumb_item {
+        font-size: 15px !important;
+        font-weight: 700;
+        line-height: 1.25;
+        color: var(--atlas-text-primary, #0f172a);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .o_control_panel_breadcrumbs_actions {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    /* Actions CogMenu button (three vertical dots: more_vert) */
+    .o_cp_action_menus {
+        display: inline-flex;
+        align-items: center;
+
+        button.btn {
+            width: 28px !important;
+            height: 28px !important;
+            min-width: 28px !important;
+            max-width: 28px !important;
+            padding: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            border-radius: var(--atlas-radius-4, 4px) !important;
+            border: 1px solid transparent !important;
+            background: transparent !important;
+            color: var(--atlas-text-muted, #64748b) !important;
+            box-shadow: none !important;
+
+            &:hover,
+            &.show {
+                background: var(--atlas-hover-bg, #f1f5f9) !important;
+                color: var(--atlas-text-primary, #0f172a) !important;
+                border-color: var(--atlas-border-color, #e2e8f0) !important;
+            }
+
+            i, .oi {
+                font-size: 16px !important;
+                line-height: 1 !important;
+            }
+        }
+    }
+
+    /* Status indicator buttons (Save / Discard) */
+    .o_form_status_indicator {
+        align-self: center !important;
+        margin-left: 2px;
+
+        .o_form_status_indicator_buttons {
+            display: flex;
+            align-items: center;
+            gap: 4px !important;
+            border-left: 1px solid var(--atlas-border-color, #e2e8f0) !important;
+            padding-left: 8px !important;
+
+            .btn {
+                width: 28px !important;
+                height: 28px !important;
+                min-width: 28px !important;
+                padding: 0 !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                border-radius: var(--atlas-radius-4, 4px) !important;
+                border: 1px solid transparent;
+                background: transparent;
+                color: var(--atlas-text-muted, #64748b);
+                box-shadow: none !important;
+
+                &:hover {
+                    background: var(--atlas-hover-bg, #f1f5f9) !important;
+                    color: var(--atlas-text-primary, #0f172a) !important;
+                    border-color: var(--atlas-border-color, #e2e8f0);
+                }
+
+                i, .oi {
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+
+    /* Standard action buttons (excluding stat buttons, status indicator buttons, and circle cog button) */
+    .btn:not(.oe_stat_button):not(.o_form_button_save):not(.o_form_button_cancel):not(.o_button_more):not(.o_btn_circle) {
+        border-radius: var(--atlas-radius-6, 6px);
+        font-size: var(--atlas-font-size-sm, 13px);
+        padding: 5px 12px;
+        box-shadow: none;
+    }
+
+    .btn.btn-primary {
+        border-color: var(--atlas-primary);
+        background: var(--atlas-primary);
+    }
+
+    .o_atlas_create_button {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 34px;
+        padding: 0 14px !important;
+        font-size: var(--atlas-font-size-sm, 13px) !important;
+        font-weight: 600;
+        border-radius: var(--atlas-radius-6, 6px);
+
+        i, span {
+            font-size: inherit;
+            line-height: inherit;
+        }
+    }
+
+    .o_cp_switch_buttons {
+        display: inline-flex;
+        gap: 4px;
+
+        .btn {
+            min-width: 28px;
+        }
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Odoo 20 Smart Buttons / Button Box
+   Positioned in .o_control_panel_actions on desktop
+   -------------------------------------------------------------------------- */
+.o_atlas_shell .o-form-buttonbox,
+.o_atlas_shell .oe_button_box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+
+    .oe_stat_button {
+        height: 38px !important;
+        min-height: 38px !important;
+        min-width: 125px !important;
+        max-width: 240px;
+        padding: 4px 12px !important;
+        border: 1px solid var(--atlas-border-color, #e2e8f0) !important;
+        border-radius: var(--atlas-radius-8, 8px) !important;
+        background: var(--atlas-surface-raised, #ffffff);
+        color: var(--atlas-text-primary, #1e293b);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+        margin-left: 0 !important;
+
+        &:hover {
+            background: var(--atlas-hover-bg, #f1f5f9) !important;
+            border-color: color-mix(in srgb, var(--atlas-primary, #6366f1) 40%, var(--atlas-border-color, #e2e8f0)) !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+            transform: translateY(-1px);
+        }
+
+        .o_button_icon {
+            font-size: 18px !important;
+            color: var(--atlas-primary, #6366f1) !important;
+            margin-right: 8px !important;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .o_stat_info,
+        .o_field_statinfo {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1.15;
+            overflow: hidden;
+            text-align: left;
+
+            .o_stat_text {
+                font-size: 11px !important;
+                font-weight: 500;
+                color: var(--atlas-text-muted, #64748b);
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .o_stat_value {
+                font-size: 13px !important;
+                font-weight: 700;
+                color: var(--atlas-text-primary, #0f172a);
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+
+        > span {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--atlas-text-primary, #1e293b);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+}
+
+.o_atlas_density_compact .o_atlas_shell .o_control_panel {
+    padding: 2px 0 6px;
+}
+
+.o_atlas_density_compact .o_atlas_shell .o_control_panel .btn:not(.oe_stat_button):not(.o_form_button_save):not(.o_form_button_cancel):not(.o_button_more) {
+    font-size: var(--atlas-font-size-xs, 12px);
+    padding: 4px 8px;
+}

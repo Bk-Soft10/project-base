@@ -1,0 +1,1336 @@
+// Atlas dark mode for Odoo Community's `color_scheme=dark` asset bundle.
+// Runtime variables are also dark-aware, so these rules focus on Odoo widgets
+// and Atlas components that use hard-coded light backgrounds.
+.o_web_client {
+    color-scheme: dark;
+    --atlas-dark-page: #0f172a;
+    --atlas-dark-panel: #111827;
+    --atlas-dark-panel-raised: #1f2937;
+    --atlas-dark-panel-soft: #243244;
+    --atlas-dark-border: #334155;
+    --atlas-dark-border-strong: #475569;
+    --atlas-dark-text: #e5e7eb;
+    --atlas-dark-muted: #94a3b8;
+    --atlas-dark-muted-strong: #cbd5e1;
+    --atlas-dark-hover: #263449;
+    --atlas-dark-selected: #1d3b68;
+}
+
+.o_atlas_shell,
+.o_atlas_shell_main,
+.o_atlas_shell .o_action_manager,
+.o_atlas_shell .o_action,
+.o_atlas_shell .o_content,
+.o_atlas_shell .o_view_controller {
+    background: var(--atlas-surface-bg) !important;
+    color: var(--atlas-text-primary);
+}
+
+.o_atlas_shell :is(
+    .o_control_panel,
+    .o_renderer,
+    .o_view_renderer,
+    .o_form_renderer,
+    .o_list_renderer,
+    .o_kanban_renderer
+) {
+    color: var(--atlas-text-primary);
+}
+
+.o_atlas_shell {
+    background: linear-gradient(
+        180deg,
+        var(--atlas-surface-topbar) 0%,
+        var(--atlas-surface-bg) 180px
+    );
+}
+
+.o_atlas_navbar,
+.o_atlas_navbar .o_atlas_topbar,
+.o_atlas_navbar .o_main_navbar,
+.o_atlas_shell .o_atlas_navbar,
+.o_atlas_shell .o_atlas_topbar {
+    background: var(--atlas-surface-topbar) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+    box-shadow: none !important;
+}
+
+.o_atlas_navbar .o_atlas_context_app,
+.o_atlas_navbar .o_atlas_context_section,
+.o_atlas_navbar .o_atlas_topbar :is(button, a, i, span, .fa, .oi),
+.o_atlas_navbar .o_atlas_systray :is(button, a, i, span, .fa, .oi),
+.o_atlas_navbar .o_user_menu :is(button, a, i, span, .fa, .oi) {
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_navbar .o_atlas_sidebar_toggle,
+.o_atlas_navbar .o_atlas_color_scheme_toggle,
+.o_atlas_navbar .o_atlas_systray .o_systray_item:not(.o_user_menu) > button,
+.o_atlas_navbar .o_atlas_systray .o_systray_item:not(.o_user_menu) > a,
+.o_atlas_navbar .o_atlas_systray .o_systray_item:not(.o_user_menu) > .dropdown > .dropdown-toggle,
+.o_atlas_navbar .o_user_menu .dropdown-toggle,
+.o_atlas_navbar .o_user_menu .o_atlas_user_toggle,
+.o_atlas_navbar .o_user_menu button {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: var(--atlas-topbar-text) !important;
+}
+
+.o_atlas_navbar .o_atlas_sidebar_toggle:hover,
+.o_atlas_navbar .o_atlas_color_scheme_toggle:hover,
+.o_atlas_navbar .o_atlas_systray .o_systray_item:not(.o_user_menu) > button:hover,
+.o_atlas_navbar .o_atlas_systray .o_systray_item:not(.o_user_menu) > a:hover,
+.o_atlas_navbar .o_atlas_systray .o_systray_item:not(.o_user_menu) > .dropdown > .dropdown-toggle:hover,
+.o_atlas_navbar .o_user_menu .dropdown-toggle:hover,
+.o_atlas_navbar .o_user_menu .o_atlas_user_toggle:hover,
+.o_atlas_navbar .o_user_menu button:hover {
+    background: var(--atlas-hover-bg) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_navbar .o_atlas_color_scheme_toggle .o_atlas_icon_sun {
+    color: #f59e0b !important;
+    filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.45));
+}
+
+.o_atlas_navbar .o_atlas_user_name,
+.o_atlas_navbar .o_atlas_user_role,
+.o_atlas_navbar .o_atlas_user_db,
+.o_atlas_navbar .o_atlas_user_chevron {
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_navbar .o_atlas_topbar_divider,
+.o_atlas_navbar .o_user_menu {
+    border-color: var(--atlas-border-color) !important;
+}
+
+.o_atlas_shell .o_kanban_renderer {
+    --Kanban-background: var(--atlas-surface-bg);
+    --KanbanGroup-background: color-mix(in srgb, var(--atlas-surface-bg) 86%, #000000);
+    --KanbanGroup-grouped-bg: color-mix(in srgb, var(--atlas-surface-bg) 86%, #000000);
+    --KanbanRecord__image-bg-color: var(--atlas-surface-bg);
+    --KanbanColumn__highlight-background: color-mix(in srgb, var(--atlas-primary) 18%, var(--atlas-surface-raised));
+    --KanbanColumn__highlight-border: color-mix(in srgb, var(--atlas-primary) 48%, var(--atlas-border-color));
+    --KanbanColumn__highlight-selected: color-mix(in srgb, var(--atlas-primary) 28%, var(--atlas-surface-raised));
+}
+
+.o_atlas_shell .o_control_panel {
+    color: var(--atlas-text-primary);
+}
+
+.o_atlas_shell .o_control_panel .breadcrumb,
+.o_atlas_shell .o_control_panel .breadcrumb-item,
+.o_atlas_shell .o_control_panel .breadcrumb-item a,
+.o_atlas_shell .o_control_panel .o_breadcrumb,
+.o_atlas_shell .o_control_panel .o_last_breadcrumb_item {
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_control_panel .o_control_panel_breadcrumbs,
+.o_atlas_shell .o_control_panel .o_breadcrumb,
+.o_atlas_shell .o_control_panel .breadcrumb {
+    background: transparent !important;
+}
+
+.o_atlas_shell .o_control_panel .breadcrumb-item,
+.o_atlas_shell .o_control_panel .breadcrumb-item *,
+.o_atlas_shell .o_control_panel .o_breadcrumb *,
+.o_atlas_shell .o_control_panel .o_control_panel_breadcrumbs * {
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_control_panel .breadcrumb .btn,
+.o_atlas_shell .o_control_panel .o_breadcrumb .btn,
+.o_atlas_shell .o_control_panel .o_control_panel_breadcrumbs .btn,
+.o_atlas_shell .o_control_panel .breadcrumb button,
+.o_atlas_shell .o_control_panel .o_breadcrumb button,
+.o_atlas_shell .o_control_panel .o_control_panel_breadcrumbs button,
+.o_atlas_shell .o_control_panel .o_cp_action_menus .btn,
+.o_atlas_shell .o_control_panel .o_cp_action_menus button,
+.o_atlas_shell .o_control_panel .breadcrumb-item,
+.o_atlas_shell .o_control_panel .o_last_breadcrumb_item,
+.o_atlas_shell .o_control_panel .o_breadcrumb .active,
+.o_atlas_shell .o_control_panel .breadcrumb .active {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_control_panel .breadcrumb .btn:hover,
+.o_atlas_shell .o_control_panel .o_breadcrumb .btn:hover,
+.o_atlas_shell .o_control_panel .o_control_panel_breadcrumbs .btn:hover,
+.o_atlas_shell .o_control_panel .breadcrumb button:hover,
+.o_atlas_shell .o_control_panel .o_breadcrumb button:hover,
+.o_atlas_shell .o_control_panel .o_control_panel_breadcrumbs button:hover,
+.o_atlas_shell .o_control_panel .o_cp_action_menus .btn:hover,
+.o_atlas_shell .o_control_panel .o_cp_action_menus button:hover {
+    background: var(--atlas-hover-bg) !important;
+    border-color: var(--atlas-border-color) !important;
+}
+
+.o_atlas_shell .o_control_panel .breadcrumb input,
+.o_atlas_shell .o_control_panel .o_breadcrumb input,
+.o_atlas_shell .o_control_panel .o_control_panel_breadcrumbs input,
+.o_atlas_shell .o_control_panel .breadcrumb .o_input,
+.o_atlas_shell .o_control_panel .o_breadcrumb .o_input,
+.o_atlas_shell .o_control_panel .o_control_panel_breadcrumbs .o_input {
+    background: color-mix(in srgb, var(--atlas-surface-raised) 84%, #000000) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_cp_searchview,
+.o_atlas_shell .o_searchview,
+.o_atlas_shell .o_searchview_input_container,
+.o_atlas_shell .o_searchview_dropdown_toggler,
+.o_atlas_shell .o_searchview_facet,
+.o_atlas_shell .o_searchview_facet .o_searchview_facet_label,
+.o_atlas_shell .o_searchview_facet .o_facet_values {
+    background: color-mix(in srgb, var(--atlas-surface-raised) 84%, #000000) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_searchview_input,
+.o_atlas_shell .o_searchview_input::placeholder {
+    color: var(--atlas-text-muted) !important;
+}
+
+.o_atlas_shell .o_searchview_facet .o_facet_remove,
+.o_atlas_shell .o_searchview_autocomplete,
+.o_atlas_shell .o_searchview_autocomplete .o_menu_item {
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_searchview_autocomplete,
+.o_atlas_shell .dropdown-menu,
+.o_atlas_shell .o-dropdown--menu {
+    background: var(--atlas-surface-raised) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .dropdown-item,
+.o_atlas_shell .o-dropdown-item {
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .dropdown-item:hover,
+.o_atlas_shell .dropdown-item:focus,
+.o_atlas_shell .o-dropdown-item:hover,
+.o_atlas_shell .o-dropdown-item:focus {
+    background: var(--atlas-hover-bg) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_subnav,
+.o_atlas_subnav .o_menu_sections,
+.o_atlas_subnav .o_menu_sections_more {
+    background: transparent !important;
+    color: var(--atlas-topbar-text) !important;
+}
+
+.o_atlas_subnav .o_menu_sections .o_nav_entry,
+.o_atlas_subnav .o_menu_sections .dropdown-toggle,
+.o_atlas_subnav .o_menu_sections .dropdown > .dropdown-toggle,
+.o_atlas_subnav .o_menu_sections_more > .dropdown-toggle {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: var(--atlas-topbar-text) !important;
+    box-shadow: none !important;
+}
+
+.o_atlas_subnav .o_menu_sections .o_nav_entry:hover,
+.o_atlas_subnav .o_menu_sections .o_nav_entry:focus,
+.o_atlas_subnav .o_menu_sections .dropdown-toggle:hover,
+.o_atlas_subnav .o_menu_sections .dropdown-toggle:focus,
+.o_atlas_subnav .o_menu_sections .dropdown-toggle.show,
+.o_atlas_subnav .o_menu_sections .o_nav_entry.active,
+.o_atlas_subnav .o_menu_sections .o_nav_entry.o_active,
+.o_atlas_subnav .o_menu_sections .o_nav_entry[aria-current="page"],
+.o_atlas_subnav .o_menu_sections .dropdown.show > .dropdown-toggle,
+.o_atlas_subnav .o_menu_sections_more.show > .dropdown-toggle {
+    background: var(--atlas-hover-bg) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_subnav .o_menu_sections .o_nav_entry:focus-visible,
+.o_atlas_subnav .o_menu_sections .dropdown-toggle:focus-visible,
+.o_atlas_subnav .o_menu_sections_more > .dropdown-toggle:focus-visible {
+    outline: 2px solid var(--atlas-focus-ring) !important;
+    outline-offset: 1px;
+    box-shadow: none !important;
+}
+
+.o_atlas_subnav .dropdown-menu,
+.o_atlas_subnav .o-dropdown--menu {
+    min-width: 180px;
+    padding: 8px;
+    background: color-mix(in srgb, var(--atlas-surface-raised) 94%, #000000) !important;
+    border-color: var(--atlas-border-color) !important;
+    border-radius: var(--atlas-radius-8) !important;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34) !important;
+}
+
+.o_atlas_subnav .dropdown-menu .dropdown-header,
+.o_atlas_subnav .dropdown-menu .o_menu_header,
+.o_atlas_subnav .dropdown-menu .o_menu_sections_header,
+.o_atlas_subnav .o-dropdown--menu .dropdown-header,
+.o_atlas_subnav .o-dropdown--menu .o_menu_header,
+.o_atlas_subnav .o-dropdown--menu .o_menu_sections_header {
+    padding: 8px 12px 5px;
+    color: var(--atlas-text-muted) !important;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.o_atlas_subnav .dropdown-menu .dropdown-item,
+.o_atlas_subnav .dropdown-menu .o_dropdown_item,
+.o_atlas_subnav .dropdown-menu .o-dropdown-item,
+.o_atlas_subnav .o-dropdown--menu .dropdown-item,
+.o_atlas_subnav .o-dropdown--menu .o_dropdown_item,
+.o_atlas_subnav .o-dropdown--menu .o-dropdown-item {
+    min-height: 30px;
+    padding: 6px 12px;
+    border-radius: var(--atlas-radius-4);
+    background: transparent !important;
+    color: color-mix(in srgb, var(--atlas-text-primary) 88%, var(--atlas-text-muted)) !important;
+    line-height: 1.25;
+}
+
+.o_atlas_subnav .dropdown-menu .dropdown-item:hover,
+.o_atlas_subnav .dropdown-menu .dropdown-item:focus,
+.o_atlas_subnav .dropdown-menu .dropdown-item.active,
+.o_atlas_subnav .dropdown-menu .dropdown-item:active,
+.o_atlas_subnav .dropdown-menu .o_dropdown_item:hover,
+.o_atlas_subnav .dropdown-menu .o_dropdown_item:focus,
+.o_atlas_subnav .dropdown-menu .o-dropdown-item:hover,
+.o_atlas_subnav .dropdown-menu .o-dropdown-item:focus,
+.o_atlas_subnav .o-dropdown--menu .dropdown-item:hover,
+.o_atlas_subnav .o-dropdown--menu .dropdown-item:focus,
+.o_atlas_subnav .o-dropdown--menu .dropdown-item.active,
+.o_atlas_subnav .o-dropdown--menu .dropdown-item:active,
+.o_atlas_subnav .o-dropdown--menu .o_dropdown_item:hover,
+.o_atlas_subnav .o-dropdown--menu .o_dropdown_item:focus,
+.o_atlas_subnav .o-dropdown--menu .o-dropdown-item:hover,
+.o_atlas_subnav .o-dropdown--menu .o-dropdown-item:focus {
+    background: var(--atlas-hover-bg) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_subnav .dropdown-menu .dropdown-divider,
+.o_atlas_subnav .o-dropdown--menu .dropdown-divider {
+    border-color: var(--atlas-border-color) !important;
+    opacity: 0.75;
+}
+
+.o_atlas_shell .o_content > .o_list_view .table-responsive,
+.o_atlas_shell .o_content > .o_view_controller.o_list_view .table-responsive,
+.o_atlas_shell .o_kanban_view,
+.o_atlas_shell .o_kanban_group,
+.o_atlas_shell .o_kanban_view .o_kanban_record,
+.o_atlas_shell .o_kanban_view .o_kanban_card,
+.o_atlas_shell .o_form_view .o_form_sheet_bg,
+.o_atlas_shell .o_form_view .o_form_sheet,
+.o_atlas_shell .o-mail-Form-chatter.o-aside,
+.o_atlas_shell .o-mail-Form-chatter.o-aside .o-mail-Chatter,
+.o_atlas_workspace_card,
+.o_atlas_workspace_panel,
+.o_atlas_workspace_list,
+.o_atlas_workspace_activity_group,
+.o_atlas_workspace_discuss,
+.o_atlas_workspace_timeline,
+.o_atlas_workspace_recent_card {
+    background: var(--atlas-surface-raised) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary);
+}
+
+.o_atlas_workspace_panel,
+.o_atlas_workspace_insight,
+.o_atlas_workspace_activity_groups,
+.o_atlas_workspace_activity_chart,
+.o_atlas_workspace_inline_empty,
+.o_atlas_workspace_loading {
+    background: var(--atlas-surface-raised) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+    box-shadow: none !important;
+}
+
+.o_atlas_workspace_activity_chart {
+    background: color-mix(in srgb, var(--atlas-surface-raised) 88%, #000000) !important;
+}
+
+.o_atlas_workspace_panel_eyebrow,
+.o_atlas_workspace_section_header h2,
+.o_atlas_workspace_panel_header h2 {
+    color: var(--atlas-text-muted) !important;
+}
+
+.o_atlas_workspace_recent_doc_card {
+    background: linear-gradient(
+        168deg,
+        color-mix(in srgb, var(--atlas-surface-raised) 88%, var(--recent-accent)) 0%,
+        var(--atlas-surface-raised) 48%,
+        color-mix(in srgb, var(--atlas-surface-raised) 92%, #000000) 100%
+    ) !important;
+    border-color: color-mix(in srgb, var(--recent-accent) 46%, var(--atlas-border-color)) !important;
+    border-top-color: var(--recent-accent) !important;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22) !important;
+}
+
+.o_atlas_workspace_recent_doc_card_head {
+    background: color-mix(in srgb, var(--atlas-surface-raised) 86%, var(--recent-accent)) !important;
+    border-color: color-mix(in srgb, var(--recent-accent) 36%, var(--atlas-border-color)) !important;
+}
+
+.o_atlas_workspace_recent_doc_icon {
+    background: color-mix(in srgb, var(--recent-accent) 20%, var(--atlas-surface-raised)) !important;
+    box-shadow: none !important;
+}
+
+.o_atlas_workspace_recent_doc_title,
+.o_atlas_workspace_recent_doc_name {
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_workspace_recent_doc_meta,
+.o_atlas_workspace_recent_doc_empty {
+    color: var(--atlas-text-muted) !important;
+}
+
+.o_atlas_workspace_recent_doc_seeall {
+    background: color-mix(in srgb, var(--atlas-surface-raised) 88%, #000000) !important;
+    border-color: color-mix(in srgb, var(--recent-accent) 46%, var(--atlas-border-color)) !important;
+    color: color-mix(in srgb, var(--recent-accent) 58%, #ffffff) !important;
+}
+
+.o_atlas_workspace_recent_doc_seeall:hover,
+.o_atlas_workspace_recent_doc_link:hover {
+    background: color-mix(in srgb, var(--recent-accent) 14%, var(--atlas-hover-bg)) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_form_view {
+    --o-input-border-color: var(--atlas-border-color);
+    --o-caret-color: var(--atlas-text-primary);
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_form_view .o_form_renderer,
+.o_atlas_shell .o_form_view .o_form_sheet_bg,
+.o_atlas_shell .o_form_view .o_form_sheet,
+.o_atlas_shell .o_form_view .o_form_statusbar,
+.o_atlas_shell .o_form_view .o_form_editable,
+.o_atlas_shell .o_form_view .o_form_readonly {
+    background-color: var(--atlas-surface-bg) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_form_view .o_form_sheet {
+    background-color: var(--atlas-surface-raised) !important;
+    border-color: var(--atlas-border-color) !important;
+    box-shadow: none !important;
+}
+
+.o_atlas_shell .o_form_view .o_group,
+.o_atlas_shell .o_form_view .o_inner_group,
+.o_atlas_shell .o_form_view .o_notebook,
+.o_atlas_shell .o_form_view .o_notebook_content,
+.o_atlas_shell .o_form_view .tab-content,
+.o_atlas_shell .o_form_view .tab-pane,
+.o_atlas_shell .o_form_view .o_field_x2many,
+.o_atlas_shell .o_form_view .o_field_widget,
+.o_atlas_shell .o_form_view .o_field_html,
+.o_atlas_shell .o_form_view .o_field_text,
+.o_atlas_shell .o_form_view .oe_title,
+.o_atlas_shell .o_form_view .oe_chatter {
+    background-color: transparent !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_form_view label,
+.o_atlas_shell .o_form_view .o_form_label,
+.o_atlas_shell .o_form_view .o_field_widget,
+.o_atlas_shell .o_form_view .o_field_widget input,
+.o_atlas_shell .o_form_view .o_field_widget textarea,
+.o_atlas_shell .o_form_view .o_field_widget span,
+.o_atlas_shell .o_form_view .o_field_widget div,
+.o_atlas_shell .o_form_view .o_readonly_modifier,
+.o_atlas_shell .o_form_view .o_field_empty,
+.o_atlas_shell .o_form_view .o_stat_info,
+.o_atlas_shell .o_form_view .o_stat_text,
+.o_atlas_shell .o_form_view .o_stat_value {
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_form_view .text-muted,
+.o_atlas_shell .o_form_view .o_form_label.o_form_label_empty,
+.o_atlas_shell .o_form_view .o_field_widget.o_field_empty,
+.o_atlas_shell .o_form_view .o_field_placeholder {
+    color: var(--atlas-text-muted) !important;
+}
+
+.o_atlas_shell .o_form_view .o_required_modifier.o_field_widget .o_input:not(:hover):not(:focus),
+.o_atlas_shell .o_form_view .o_required_modifier .o_input:not(:hover):not(:focus) {
+    --o-input-border-color: color-mix(in srgb, var(--atlas-primary) 46%, var(--atlas-border-color));
+}
+
+.o_atlas_shell .o_form_view .oe_button_box,
+.o_atlas_shell .o_form_view .o_button_box,
+.o_atlas_shell .o_form_view .o_stat_buttons,
+.o_atlas_shell .o_form_view .o_stat_button_box,
+.o_atlas_shell .o-form-buttonbox {
+    background: transparent !important;
+    border-color: var(--atlas-border-color) !important;
+}
+
+.o_atlas_shell .o_form_view .oe_button_box .oe_stat_button,
+.o_atlas_shell .o_form_view .oe_button_box .o_stat_button,
+.o_atlas_shell .o_form_view .o_button_box .oe_stat_button,
+.o_atlas_shell .o_form_view .o_button_box .o_stat_button,
+.o_atlas_shell .o_form_view .o_stat_buttons .o_stat_button,
+.o_atlas_shell .o_form_view .o_stat_button_box .o_stat_button,
+.o_atlas_shell .o-form-buttonbox .oe_stat_button {
+    background: color-mix(in srgb, var(--atlas-surface-raised) 88%, #000000) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_form_view .oe_button_box .oe_stat_button:hover,
+.o_atlas_shell .o_form_view .oe_button_box .o_stat_button:hover,
+.o_atlas_shell .o_form_view .o_button_box .oe_stat_button:hover,
+.o_atlas_shell .o_form_view .o_button_box .o_stat_button:hover,
+.o_atlas_shell .o_form_view .o_stat_buttons .o_stat_button:hover,
+.o_atlas_shell .o_form_view .o_stat_button_box .o_stat_button:hover,
+.o_atlas_shell .o-form-buttonbox .oe_stat_button:hover {
+    background: var(--atlas-hover-bg) !important;
+}
+
+.o_atlas_shell .o_form_view .nav.nav-tabs,
+.o_atlas_shell .o_form_view .o_notebook_headers {
+    background: transparent !important;
+    border-color: var(--atlas-border-color) !important;
+}
+
+.o_atlas_shell .o_form_view .nav.nav-tabs .nav-link,
+.o_atlas_shell .o_form_view .o_notebook_headers .nav-link {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: var(--atlas-text-muted) !important;
+}
+
+.o_atlas_shell .o_form_view .nav.nav-tabs .nav-link:hover,
+.o_atlas_shell .o_form_view .o_notebook_headers .nav-link:hover,
+.o_atlas_shell .o_form_view .nav.nav-tabs .nav-link.active,
+.o_atlas_shell .o_form_view .o_notebook_headers .nav-link.active {
+    background: var(--atlas-hover-bg) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_base_settings,
+.o_atlas_shell .o_setting_container,
+.o_atlas_shell .o_settings_container,
+.o_atlas_shell .settings,
+.o_atlas_shell .app_settings_block {
+    background: var(--atlas-surface-bg) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_setting_container .settings_tab,
+.o_atlas_shell .o_setting_container .settings,
+.o_atlas_shell .o_setting_container .o_setting_search,
+.o_atlas_shell .o_setting_container .o_setting_sidebar,
+.o_atlas_shell .o_setting_container .o_setting_right_pane,
+.o_atlas_shell .o_setting_container .o_setting_left_pane,
+.o_atlas_shell .o_settings_container .settings_tab,
+.o_atlas_shell .o_settings_container .settings,
+.o_atlas_shell .o_settings_container .o_setting_search,
+.o_atlas_shell .o_settings_container .o_setting_sidebar,
+.o_atlas_shell .o_settings_container .o_setting_right_pane,
+.o_atlas_shell .o_settings_container .o_setting_left_pane {
+    background: var(--atlas-surface-raised) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_setting_container .settings_tab .tab,
+.o_atlas_shell .o_settings_container .settings_tab .tab,
+.o_atlas_shell .o_setting_container .settings_tab .app_name,
+.o_atlas_shell .o_settings_container .settings_tab .app_name,
+.o_atlas_shell .o_setting_container .settings_tab a,
+.o_atlas_shell .o_settings_container .settings_tab a {
+    background: transparent !important;
+    color: var(--atlas-text-muted) !important;
+}
+
+.o_atlas_shell .o_setting_container .settings_tab .tab.selected,
+.o_atlas_shell .o_setting_container .settings_tab .tab:hover,
+.o_atlas_shell .o_settings_container .settings_tab .tab.selected,
+.o_atlas_shell .o_settings_container .settings_tab .tab:hover,
+.o_atlas_shell .o_setting_container .settings_tab a.selected,
+.o_atlas_shell .o_setting_container .settings_tab a:hover,
+.o_atlas_shell .o_settings_container .settings_tab a.selected,
+.o_atlas_shell .o_settings_container .settings_tab a:hover {
+    background: var(--atlas-hover-bg) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_setting_container .app_settings_block,
+.o_atlas_shell .o_settings_container .app_settings_block,
+.o_atlas_shell .o_setting_container .o_setting_box,
+.o_atlas_shell .o_settings_container .o_setting_box,
+.o_atlas_shell .o_setting_container .setting,
+.o_atlas_shell .o_settings_container .setting {
+    background: var(--atlas-surface-bg) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_setting_container .app_settings_block h2,
+.o_atlas_shell .o_settings_container .app_settings_block h2,
+.o_atlas_shell .o_setting_container .app_settings_block h3,
+.o_atlas_shell .o_settings_container .app_settings_block h3,
+.o_atlas_shell .o_setting_container .o_setting_box .o_setting_right_pane > label,
+.o_atlas_shell .o_settings_container .o_setting_box .o_setting_right_pane > label,
+.o_atlas_shell .o_setting_container .o_setting_box .o_form_label,
+.o_atlas_shell .o_settings_container .o_setting_box .o_form_label,
+.o_atlas_shell .o_setting_container .o_setting_box label,
+.o_atlas_shell .o_settings_container .o_setting_box label,
+.o_atlas_shell .o_setting_container .setting > label,
+.o_atlas_shell .o_settings_container .setting > label {
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_setting_container .app_settings_block h2,
+.o_atlas_shell .o_settings_container .app_settings_block h2,
+.o_atlas_shell .o_setting_container .app_settings_block h3,
+.o_atlas_shell .o_settings_container .app_settings_block h3,
+.o_atlas_shell .o_setting_container .o_setting_header,
+.o_atlas_shell .o_settings_container .o_setting_header,
+.o_atlas_shell .o_setting_container .o_settings_block,
+.o_atlas_shell .o_settings_container .o_settings_block,
+.o_atlas_shell .o_setting_container block,
+.o_atlas_shell .o_settings_container block {
+    background: color-mix(in srgb, var(--atlas-surface-raised) 86%, #ffffff) !important;
+    border-color: var(--atlas-border-color) !important;
+}
+
+.o_atlas_shell .o_setting_container .text-muted,
+.o_atlas_shell .o_settings_container .text-muted,
+.o_atlas_shell .o_setting_container .o_setting_box .text-muted,
+.o_atlas_shell .o_settings_container .o_setting_box .text-muted,
+.o_atlas_shell .o_setting_container .o_light_label,
+.o_atlas_shell .o_settings_container .o_light_label,
+.o_atlas_shell .o_setting_container .o_enterprise_label,
+.o_atlas_shell .o_settings_container .o_enterprise_label,
+.o_atlas_shell .o_setting_container small,
+.o_atlas_shell .o_settings_container small {
+    color: var(--atlas-text-muted) !important;
+}
+
+.o_atlas_shell .o_setting_container .o_setting_box .o_field_widget,
+.o_atlas_shell .o_settings_container .o_setting_box .o_field_widget,
+.o_atlas_shell .o_setting_container .setting .o_field_widget,
+.o_atlas_shell .o_settings_container .setting .o_field_widget {
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_setting_container .o_atlas_settings_item .o_field_image,
+.o_atlas_shell .o_settings_container .o_atlas_settings_item .o_field_image {
+    background: color-mix(in srgb, var(--atlas-surface-raised) 84%, #000000) !important;
+    border-color: var(--atlas-border-color) !important;
+}
+
+.o_atlas_shell .o_field_statusbar,
+.o_atlas_shell .o_field_statusbar > .o_statusbar_status {
+    --o-statusbar-border: var(--atlas-border-color);
+    --o-statusbar-background-active: var(--atlas-hover-bg);
+    --o-statusbar-background-hover: var(--atlas-hover-bg);
+    --o-statusbar-border-active: var(--atlas-primary);
+    background: transparent !important;
+    border-color: var(--atlas-border-color) !important;
+}
+
+.o_atlas_shell .o_field_statusbar .o_arrow_button,
+.o_atlas_shell .o_field_statusbar .o_arrow_button:disabled {
+    background: color-mix(in srgb, var(--atlas-surface-raised) 88%, #000000) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-muted) !important;
+}
+
+.o_atlas_shell .o_field_statusbar .o_arrow_button.o_arrow_button_current,
+.o_atlas_shell .o_field_statusbar .o_arrow_button.o_arrow_button_current:disabled,
+.o_atlas_shell .o_field_statusbar .o_arrow_button:hover {
+    background: var(--atlas-hover-bg) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Form-chatter,
+.o_atlas_shell .o-mail-Form-chatter.o-aside,
+.o_atlas_shell .o-mail-Form-chatter.o-aside .o-mail-Chatter,
+.o_atlas_shell .o-mail-Chatter,
+.o_atlas_shell .o-mail-Chatter-topbar,
+.o_atlas_shell .o-mail-Thread,
+.o_atlas_shell .o-mail-Message {
+    background: var(--atlas-surface-raised) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Chatter .btn,
+.o_atlas_shell .o-mail-Chatter button {
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss,
+.o_atlas_shell .o-mail-DiscussCore,
+.o_atlas_shell .o-mail-Discuss-content,
+.o_atlas_shell .o-mail-Discuss-thread,
+.o_atlas_shell .o-mail-DiscussSidebar,
+.o_atlas_shell .o-mail-DiscussSidebarCategory,
+.o_atlas_shell .o-mail-DiscussSidebarMailbox,
+.o_atlas_shell .o-mail-DiscussSidebarChannel,
+.o_atlas_shell .o-mail-DiscussSidebar-item,
+.o_atlas_shell .o-mail-Discuss-threadContainer,
+.o_atlas_shell .o-mail-ChatWindow,
+.o_atlas_shell .o-mail-ChatWindow-thread,
+.o_atlas_shell .o-mail-ChatWindow-header,
+.o_atlas_shell .o-mail-Thread,
+.o_atlas_shell .o-mail-Thread-empty,
+.o_atlas_shell .o-mail-Thread-newMessage,
+.o_atlas_shell .o-mail-Thread-banner,
+.o_atlas_shell .o-mail-MessageList,
+.o_atlas_shell .o-mail-MessagingMenu,
+.o_atlas_shell .o-mail-MessagingMenu-list,
+.o_atlas_shell .o-mail-MessagingMenu-navbar {
+    background: var(--atlas-surface-bg) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-DiscussSidebar,
+.o_atlas_shell .o-mail-DiscussSidebarCategory,
+.o_atlas_shell .o-mail-DiscussSidebarMailbox,
+.o_atlas_shell .o-mail-DiscussSidebarChannel,
+.o_atlas_shell .o-mail-DiscussSidebar-item,
+.o_atlas_shell .o-mail-DiscussSidebarCategory-header,
+.o_atlas_shell .o-mail-DiscussSidebarCategory-title,
+.o_atlas_shell .o-mail-DiscussSidebarSubChannel,
+.o_atlas_shell .o-mail-DiscussSidebarSubChannelView,
+.o_atlas_shell .o-mail-DiscussSidebarChannelView,
+.o_atlas_shell .o-mail-DiscussSidebarMailboxView,
+.o_atlas_shell .o-mail-DiscussSidebar .list-group-item {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-DiscussSidebar {
+    background: var(--atlas-surface-raised) !important;
+    border-right: 1px solid var(--atlas-border-color) !important;
+}
+
+.o_atlas_shell .o-mail-DiscussSidebar .active,
+.o_atlas_shell .o-mail-DiscussSidebar .o-active,
+.o_atlas_shell .o-mail-DiscussSidebar .selected,
+.o_atlas_shell .o-mail-DiscussSidebar :is(button, a, .list-group-item):hover,
+.o_atlas_shell .o-mail-DiscussSidebarCategory-header:hover,
+.o_atlas_shell .o-mail-DiscussSidebarChannel:hover,
+.o_atlas_shell .o-mail-DiscussSidebarMailbox:hover,
+.o_atlas_shell .o-mail-DiscussSidebar-item:hover {
+    background: var(--atlas-hover-bg) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-DiscussSidebar input,
+.o_atlas_shell .o-mail-DiscussSidebar .o_input,
+.o_atlas_shell .o-mail-DiscussSidebar .form-control,
+.o_atlas_shell .o-mail-DiscussSidebar .o-mail-DiscussSidebar-search {
+    background: color-mix(in srgb, var(--atlas-surface-raised) 84%, #000000) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-DiscussSidebar input::placeholder,
+.o_atlas_shell .o-mail-DiscussSidebar .o_input::placeholder,
+.o_atlas_shell .o-mail-DiscussSidebar .form-control::placeholder {
+    color: var(--atlas-text-muted) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss-header,
+.o_atlas_shell .o-mail-DiscussCore-header,
+.o_atlas_shell .o-mail-Thread-header,
+.o_atlas_shell .o-mail-ChatWindow-header,
+.o_atlas_shell .o-mail-DiscussContent-header,
+.o_atlas_shell .o-mail-DiscussThread-header,
+.o_atlas_shell .o-mail-DiscussSidebar-header,
+.o_atlas_shell .o-mail-DiscussSidebar-top,
+.o_atlas_shell .o-mail-DiscussSidebar-topbar,
+.o_atlas_shell .o-mail-DiscussContent,
+.o_atlas_shell .o-mail-Discuss-content > .border-bottom,
+.o_atlas_shell .o-mail-Discuss-content > header,
+.o_atlas_shell .o-mail-Discuss :is(header, .border-bottom, .bg-view, .bg-100, .bg-white) {
+    background: var(--atlas-surface-raised) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss :is(header, .border-bottom, .bg-view, .bg-100, .bg-white) :is(button, a, i, span, .fa, .oi),
+.o_atlas_shell .o-mail-Discuss-header :is(button, a, i, span, .fa, .oi),
+.o_atlas_shell .o-mail-DiscussCore-header :is(button, a, i, span, .fa, .oi),
+.o_atlas_shell .o-mail-DiscussContent-header :is(button, a, i, span, .fa, .oi),
+.o_atlas_shell .o-mail-DiscussThread-header :is(button, a, i, span, .fa, .oi) {
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss :is(.text-muted, .o-mail-Message-date, .o-mail-Message-author, .o-mail-Thread-emptySubtitle),
+.o_atlas_shell .o-mail-DiscussSidebar :is(.text-muted, small, .o-mail-DiscussSidebarCategory-counter),
+.o_atlas_shell .o-mail-Thread :is(.text-muted, .o-mail-Message-date, .o-mail-Message-author) {
+    color: var(--atlas-text-muted) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussContent-main,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussContent-core,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussContent-panelContainer,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebar-resizablePanelContainer,
+.o_atlas_shell .o-mail-Discuss .o-mail-discussSidebarBgColor,
+.o_atlas_shell .o-mail-Discuss .bg-inherit {
+    background-color: var(--atlas-surface-bg) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussContent-header,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussContent-header .bg-inherit,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussContent-threadAvatar,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussContent-threadName,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussContent-threadDescription,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussContent-headerActions,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussContent-headerActionsGroup {
+    background-color: var(--atlas-surface-raised) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussContent-headerActions button,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussContent-headerActions .btn {
+    background-color: color-mix(in srgb, var(--atlas-surface-raised) 88%, #000000) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+    outline-color: var(--atlas-border-color) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussContent-headerActions button:hover,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussContent-headerActions button.o-isActive,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussContent-headerActions .btn:hover,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussContent-headerActions .btn.o-isActive {
+    background-color: var(--atlas-hover-bg) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSearch,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebar > .o-mail-DiscussSearch,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebar .o-mail-DiscussSearch {
+    background-color: var(--atlas-surface-raised) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSearch-inputContainer,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSearch-inputContainer input,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSearch-inputContainer .o-mail-DiscussSearch-input {
+    background-color: color-mix(in srgb, var(--atlas-surface-raised) 82%, #000000) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSearch-inputContainer:hover,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSearch-inputContainer:focus-within,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSearch-inputContainer:hover input,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSearch-inputContainer:focus-within input {
+    background-color: var(--atlas-hover-bg) !important;
+    border-color: var(--atlas-primary-soft) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSearch-inputContainer i,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSearch-inputContainer .fa,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSearch-inputContainer .oi {
+    color: var(--atlas-text-muted) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSearch-inputContainer input::placeholder,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSearch-input::placeholder {
+    color: var(--atlas-text-muted) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSearch-searchBtn:not(.btn-primary),
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarCategory-actions button,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarChannel-actions button {
+    background-color: color-mix(in srgb, var(--atlas-surface-raised) 88%, #000000) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSearch-searchBtn:not(.btn-primary):hover,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarCategory-actions button:hover,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarChannel-actions button:hover {
+    background-color: var(--atlas-hover-bg) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarCategory,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarCategory-toggler,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarChannel-container,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarChannel-itemMain,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarChannel-itemName,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarSubchannel,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarChannel-subChannel,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarChannel-threadIcon,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarCallParticipants {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarCategory-title,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarChannel-floatingName,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarCallParticipants-name {
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarChannel.o-active,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarChannel-subChannel.o-active,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebar-item.o-active,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebar-item:focus-visible {
+    background-color: var(--atlas-dark-selected) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarChannel:hover,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebarChannel-subChannel:hover,
+.o_atlas_shell .o-mail-Discuss .o-mail-DiscussSidebar-item:hover {
+    background-color: var(--atlas-hover-bg) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss :is(.border-secondary, .border-bottom, .border-top, .border-start, .border-end, .border) {
+    border-color: var(--atlas-border-color) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss :is(.bg-view, .bg-100, .bg-200, .bg-white, .bg-body, .text-bg-light) {
+    background-color: var(--atlas-surface-raised) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Message,
+.o_atlas_shell .o-mail-Message-content,
+.o_atlas_shell .o-mail-Message-core,
+.o_atlas_shell .o-mail-Message-body,
+.o_atlas_shell .o-mail-Message-bubble,
+.o_atlas_shell .o-mail-Message-textContent,
+.o_atlas_shell .o-mail-MessageInReply {
+    background: transparent !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Message-bubble,
+.o_atlas_shell .o-mail-Message-content:not(:empty),
+.o_atlas_shell .o-mail-Message-textContent {
+    background-color: color-mix(in srgb, var(--atlas-surface-raised) 88%, #ffffff) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Composer,
+.o_atlas_shell .o-mail-Composer-coreMain,
+.o_atlas_shell .o-mail-Composer-input,
+.o_atlas_shell .o-mail-Composer-inputContainer,
+.o_atlas_shell .o-mail-Composer-footer,
+.o_atlas_shell .o-mail-Composer-actions {
+    background: var(--atlas-surface-raised) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Composer textarea,
+.o_atlas_shell .o-mail-Composer input,
+.o_atlas_shell .o-mail-Composer .o_input,
+.o_atlas_shell .o-mail-Composer .form-control,
+.o_atlas_shell .o-mail-Composer .o-mail-Composer-input {
+    background: color-mix(in srgb, var(--atlas-surface-raised) 82%, #000000) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Composer textarea::placeholder,
+.o_atlas_shell .o-mail-Composer input::placeholder,
+.o_atlas_shell .o-mail-Composer .o_input::placeholder,
+.o_atlas_shell .o-mail-Composer .form-control::placeholder {
+    color: var(--atlas-text-muted) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss button:not(.btn-primary),
+.o_atlas_shell .o-mail-Discuss .btn:not(.btn-primary),
+.o_atlas_shell .o-mail-Composer button:not(.btn-primary),
+.o_atlas_shell .o-mail-Composer .btn:not(.btn-primary),
+.o_atlas_shell .o-mail-Thread button:not(.btn-primary),
+.o_atlas_shell .o-mail-Thread .btn:not(.btn-primary) {
+    background: var(--atlas-surface-raised) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o-mail-Discuss button:not(.btn-primary):hover,
+.o_atlas_shell .o-mail-Discuss .btn:not(.btn-primary):hover,
+.o_atlas_shell .o-mail-Composer button:not(.btn-primary):hover,
+.o_atlas_shell .o-mail-Composer .btn:not(.btn-primary):hover,
+.o_atlas_shell .o-mail-Thread button:not(.btn-primary):hover,
+.o_atlas_shell .o-mail-Thread .btn:not(.btn-primary):hover {
+    background: var(--atlas-hover-bg) !important;
+}
+
+.o_atlas_shell .o_list_renderer,
+.o_atlas_shell .o_list_view .table-responsive {
+    overflow: hidden;
+}
+
+.o_atlas_shell .o_list_table {
+    --bs-table-bg: var(--atlas-surface-raised);
+    --bs-table-color: var(--atlas-text-primary);
+    --bs-table-border-color: var(--atlas-border-color);
+    --bs-table-striped-bg: color-mix(in srgb, var(--atlas-surface-raised) 92%, #000000);
+    --bs-table-striped-color: var(--atlas-text-primary);
+    --bs-table-hover-bg: var(--atlas-hover-bg);
+    --bs-table-hover-color: var(--atlas-text-primary);
+    --bs-table-active-bg: var(--atlas-dark-selected);
+    --bs-table-active-color: var(--atlas-text-primary);
+    --table-bg: var(--atlas-surface-raised);
+    --table-color: var(--atlas-text-primary);
+    --table-border-color: var(--atlas-border-color);
+    background-color: var(--atlas-surface-raised) !important;
+    color: var(--atlas-text-primary);
+}
+
+.o_atlas_shell .o_list_table > :not(caption) > * > * {
+    background-color: var(--bs-table-bg) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+    box-shadow: none !important;
+}
+
+.o_atlas_shell .o_list_table thead,
+.o_atlas_shell .o_list_table thead tr,
+.o_atlas_shell .o_list_table thead th,
+.o_atlas_shell .o_list_table thead td {
+    --bs-table-bg: color-mix(in srgb, var(--atlas-surface-raised) 78%, #ffffff);
+    --bs-table-color: var(--atlas-dark-muted-strong);
+    background-color: color-mix(in srgb, var(--atlas-surface-raised) 78%, #ffffff) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-dark-muted-strong) !important;
+}
+
+.o_atlas_shell .o_list_table tbody tr,
+.o_atlas_shell .o_list_table tbody td {
+    background-color: var(--atlas-surface-raised) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_list_table tbody tr:nth-of-type(even) td {
+    background-color: color-mix(in srgb, var(--atlas-surface-raised) 94%, #000000) !important;
+}
+
+.o_atlas_shell .o_list_table tbody tr:hover td,
+.o_atlas_shell .o_list_table tbody tr.o_data_row:hover td {
+    background-color: var(--atlas-hover-bg) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_list_table tbody tr.o_data_row.o_selected_row td,
+.o_atlas_shell .o_list_table tbody tr.table-active td {
+    background-color: var(--atlas-dark-selected) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_list_table tfoot,
+.o_atlas_shell .o_list_table tfoot tr,
+.o_atlas_shell .o_list_table tfoot td,
+.o_atlas_shell .o_list_table tfoot th {
+    background-color: color-mix(in srgb, var(--atlas-primary) 18%, var(--atlas-surface-raised)) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_list_table .o_list_number,
+.o_atlas_shell .o_list_table .o_monetary_cell,
+.o_atlas_shell .o_list_table .o_field_monetary,
+.o_atlas_shell .o_list_table .o_field_widget {
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_list_table .o_optional_columns_dropdown_toggle {
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_field_many2many_tags .o_tag,
+.o_atlas_shell .o_field_many2many_tags .badge,
+.o_atlas_shell .o_field_many2many_tags_avatar .o_tag,
+.o_atlas_shell .o_field_tags .o_tag,
+.o_atlas_shell .o_field_tags .badge,
+.o_atlas_shell .o_field_badge,
+.o_atlas_shell .o_tag {
+    background-color: color-mix(in srgb, var(--atlas-surface-raised) 72%, var(--atlas-primary)) !important;
+    border: 1px solid color-mix(in srgb, var(--atlas-primary) 42%, var(--atlas-border-color)) !important;
+    color: var(--atlas-text-primary) !important;
+    box-shadow: none !important;
+}
+
+.o_atlas_shell .o_field_many2many_tags .o_tag *,
+.o_atlas_shell .o_field_many2many_tags .badge *,
+.o_atlas_shell .o_field_many2many_tags_avatar .o_tag *,
+.o_atlas_shell .o_field_tags .o_tag *,
+.o_atlas_shell .o_field_tags .badge *,
+.o_atlas_shell .o_field_badge *,
+.o_atlas_shell .o_tag * {
+    color: inherit !important;
+}
+
+.o_atlas_shell .o_field_many2many_tags .o_tag:hover,
+.o_atlas_shell .o_field_many2many_tags .badge:hover,
+.o_atlas_shell .o_field_tags .o_tag:hover,
+.o_atlas_shell .o_field_tags .badge:hover,
+.o_atlas_shell .o_tag:hover {
+    background-color: color-mix(in srgb, var(--atlas-hover-bg) 78%, var(--atlas-primary)) !important;
+}
+
+.o_atlas_shell .o-checkbox,
+.o_atlas_shell .form-check-input,
+.o_atlas_shell input[type="checkbox"],
+.o_dialog input[type="checkbox"] {
+    background-color: color-mix(in srgb, var(--atlas-surface-raised) 82%, #000000) !important;
+    border-color: var(--atlas-border-color) !important;
+}
+
+.o_atlas_shell .o-checkbox:checked,
+.o_atlas_shell .form-check-input:checked,
+.o_atlas_shell input[type="checkbox"]:checked,
+.o_dialog input[type="checkbox"]:checked {
+    background-color: var(--atlas-primary) !important;
+    border-color: var(--atlas-primary) !important;
+}
+
+.o_atlas_shell .form-control,
+.o_atlas_shell .o_input,
+.o_atlas_shell .o-autocomplete--input,
+.o_atlas_shell .o-autocomplete input,
+.o_atlas_shell select,
+.o_dialog .form-control,
+.o_dialog .o_input,
+.o_dialog .o-autocomplete--input,
+.o_dialog .o-autocomplete input,
+.o_dialog select {
+    background-color: color-mix(in srgb, var(--atlas-surface-raised) 86%, #000000) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .form-control::placeholder,
+.o_atlas_shell .o_input::placeholder,
+.o_atlas_shell .o-autocomplete--input::placeholder {
+    color: var(--atlas-text-muted) !important;
+}
+
+.o_atlas_shell .btn-secondary,
+.o_atlas_shell .btn-outline-secondary,
+.o_atlas_shell .o_cp_action_menus .btn,
+.o_atlas_shell .o_cp_switch_buttons .btn,
+.o_atlas_shell .o_pager .btn,
+.o-mail-Form-chatter .o_atlas_chatter_width,
+.o-mail-Form-chatter .o_atlas_chatter_collapse {
+    background: var(--atlas-surface-raised) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .btn-secondary:hover,
+.o_atlas_shell .btn-outline-secondary:hover,
+.o_atlas_shell .o_cp_action_menus .btn:hover,
+.o_atlas_shell .o_cp_switch_buttons .btn:hover,
+.o_atlas_shell .o_cp_switch_buttons .btn.active,
+.o_atlas_shell .o_pager .btn:hover,
+.o-mail-Form-chatter .o_atlas_chatter_width:hover,
+.o-mail-Form-chatter .o_atlas_chatter_collapse:hover {
+    background: var(--atlas-hover-bg) !important;
+}
+
+.o_atlas_shell .btn-link,
+.o_atlas_shell a:not(.btn) {
+    color: color-mix(in srgb, var(--atlas-primary) 72%, #ffffff) !important;
+}
+
+.o_atlas_shell .text-muted,
+.o_dialog .text-muted,
+.o_atlas_workspace_meta,
+.o_atlas_workspace_empty {
+    color: var(--atlas-text-muted) !important;
+}
+
+.o_dialog .modal-content,
+.o_dialog .modal-body,
+.o_dialog .modal-footer {
+    background: var(--atlas-surface-raised) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary);
+}
+
+.o_dialog .modal-header {
+    background: var(--atlas-surface-topbar) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary);
+}
+
+// Search Panel (Apps, Contacts, Inventory, Documents, etc.) in dark mode
+.o_atlas_shell .o_search_panel,
+.o_atlas_shell .o_search_panel_sidebar,
+.o_atlas_shell .o_controller_with_searchpanel .o_search_panel,
+.o_atlas_shell .o_component_with_search_panel .o_search_panel {
+    background-color: var(--atlas-surface-raised) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_search_panel :is(.bg-view, .list-group, .list-group-item, .list-group-item-action),
+.o_atlas_shell .o_search_panel_sidebar :is(.bg-view, .list-group, .list-group-item) {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_search_panel .o_search_panel_section_header {
+    color: var(--atlas-text-muted) !important;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.o_atlas_shell .o_search_panel .o_search_panel_category_value header {
+    border-radius: var(--atlas-radius-4, 6px);
+    padding: 4px 8px;
+    margin-bottom: 2px;
+    transition: background 0.15s ease, color 0.15s ease;
+    color: color-mix(in srgb, var(--atlas-text-primary) 88%, var(--atlas-text-muted)) !important;
+}
+
+.o_atlas_shell .o_search_panel .o_search_panel_category_value header:hover,
+.o_atlas_shell .o_search_panel .o_search_panel_category_value header:focus {
+    background-color: var(--atlas-hover-bg) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_search_panel .o_search_panel_category_value header.active {
+    background-color: color-mix(in srgb, var(--atlas-primary) 24%, var(--atlas-surface-raised)) !important;
+    color: var(--atlas-primary) !important;
+    font-weight: 700;
+}
+
+.o_atlas_shell .o_search_panel .o_search_panel_category_value header.active .o_search_panel_label_title {
+    color: var(--atlas-primary) !important;
+}
+
+.o_atlas_shell .o_search_panel :is(.o_search_panel_label, .o_search_panel_label_title, .form-check-label) {
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_search_panel .o_search_panel_counter {
+    color: var(--atlas-text-muted) !important;
+}
+
+.o_atlas_shell .o_search_panel .btn-light,
+.o_atlas_shell .o_search_panel_sidebar .btn-light,
+.o_atlas_shell .o_search_panel .o_toggle_fold {
+    background-color: color-mix(in srgb, var(--atlas-surface-raised) 86%, #000000) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_search_panel .btn-light:hover,
+.o_atlas_shell .o_search_panel_sidebar .btn-light:hover,
+.o_atlas_shell .o_search_panel .o_toggle_fold:hover {
+    background-color: var(--atlas-hover-bg) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_search_panel_resize {
+    border-right: 1px solid var(--atlas-border-color) !important;
+}
+
+.o_atlas_shell .o_search_panel_sidebar .o_search_panel_current_selection {
+    color: var(--atlas-text-primary) !important;
+}
+
+// Apps kanban cards polish in dark mode
+.o_atlas_shell .o_modules_kanban .o_kanban_record {
+    background-color: var(--atlas-surface-raised) !important;
+    border-color: var(--atlas-border-color) !important;
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_shell .o_modules_kanban .o_kanban_record code {
+    background-color: color-mix(in srgb, var(--atlas-surface-raised) 82%, #000000) !important;
+    color: var(--atlas-text-muted) !important;
+}
+
+// Embedded x2many sub-lists in dark mode
+.o_atlas_shell .o_form_view .table-responsive,
+.o_atlas_shell .o_form_view .o_list_view .table-responsive,
+.o_atlas_shell .o_form_view .o_field_x2many .table-responsive,
+.o_atlas_shell .o_form_view .o_notebook .table-responsive {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+.o_atlas_shell .o_form_view .o_list_renderer,
+.o_atlas_shell .o_form_view .o_field_x2many .o_list_renderer,
+.o_atlas_shell .o_form_view .o_notebook .o_list_renderer {
+    border-radius: 0 !important;
+}
+
+// Tax mode switcher & badges in dark mode
+.o_atlas_shell .tax_mode_badge {
+    .btn-group {
+        background: var(--atlas-surface-subtle) !important;
+        border-color: var(--atlas-border-color) !important;
+    }
+
+    .o_selection_badge {
+        color: var(--atlas-text-secondary) !important;
+
+        &:hover:not(.active) {
+            color: var(--atlas-text-primary) !important;
+            background: rgba(255, 255, 255, 0.05) !important;
+        }
+
+        &.active {
+            color: #ffffff !important;
+            background: var(--atlas-primary) !important;
+            border-color: var(--atlas-primary) !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+        }
+    }
+}
+
+.o_atlas_shell .o_selection_badge.active,
+.o_atlas_shell .btn.btn-outline-secondary.active,
+.o_atlas_shell .btn-group > .btn.btn-outline-secondary.active {
+    background-color: color-mix(in srgb, var(--atlas-primary) 22%, var(--atlas-surface-raised)) !important;
+    border-color: var(--atlas-primary) !important;
+    color: #ffffff !important;
+}
+

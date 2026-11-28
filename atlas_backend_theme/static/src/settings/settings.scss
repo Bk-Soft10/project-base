@@ -1,0 +1,56 @@
+.o_setting_container {
+    .o_atlas_settings_grid {
+        // Odoo compiles Bootstrap with an empty variable prefix.
+        --gutter-x: 1rem;
+        --gutter-y: 1rem;
+    }
+
+    .o_atlas_settings_item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .o_atlas_settings_item > label {
+        display: block;
+        margin: 0;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--atlas-text-muted, #6f7d95);
+    }
+
+    .o_atlas_settings_item .o_field_widget:not(.o_field_image) {
+        width: 100%;
+    }
+
+    .o_atlas_settings_item .o_input,
+    .o_atlas_settings_item .o-autocomplete--input,
+    .o_atlas_settings_item select {
+        width: 100%;
+        min-height: 38px;
+    }
+
+    .o_atlas_settings_item .o_field_image {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 96px;
+        padding: 10px;
+        border: 1px dashed var(--atlas-border-color, #e3e8f3);
+        border-radius: 12px;
+        background: #f8faff;
+    }
+
+    .o_atlas_settings_actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        min-height: 100%;
+        padding-top: 22px;
+    }
+
+    .o_atlas_settings_actions .btn {
+        min-width: 140px;
+    }
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t
+        t-name="atlas_backend_theme.dialog.Dialog.header"
+        t-inherit="web.Dialog.header"
+        t-inherit-mode="extension"
+    >
+	    <xpath expr="//h4[hasclass('modal-title')]" position="attributes">
+	    	<attribute name="class" add="flex-shrink-0 w-75" separator=" " />
+	    </xpath>
+
+	    <xpath expr="//button[hasclass('o_expand_button')]" position="attributes">
+	    	<attribute name="class" add="fa fa-lg fa-external-link" separator=" " />
+	    	<attribute name="style">margin-top: 2px !important;</attribute>
+	    </xpath>
+
+	    <xpath expr="//t[@t-if='!fullscreen']" position="before">
+	    	<button
+				t-if="!fullscreen"
+				type="button"
+				class="btn float-end me-1 tt_btn_dialog_size"
+				t-on-click="() => this.onClickDialogSizeToggle()"
+				aria-label="Toggle dialog size"
+				title="Toggle dialog size"
+			>
+				<i t-attf-class="fa fa-lg {{ this.size === 'fs' ? 'fa-compress' : 'fa-expand' }}" aria-hidden="true"/>
+			</button>
+	    </xpath>
+	</t>
+
+</templates>

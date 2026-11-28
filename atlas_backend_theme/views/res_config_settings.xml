@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Atlas Backend Theme — settings UI -->
+
+<odoo>
+
+    <record id="view_res_config_settings_colors_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.atlas.backend.theme</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='general_settings']" position="after">
+                <app data-string="Theme Settings" string="Theme Settings" name="atlas_backend_theme_settings" logo="/atlas_backend_theme/static/description/icon.png" groups="base.group_system">
+                    <block title="Layout &amp; Behavior" id="atlas_theme_layout_settings">
+                        <setting string="Shell Dimensions" help="Set the main navigation dimensions in pixels.">
+                            <div class="row o_atlas_settings_grid align-items-start">
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_sidebar_expanded_width" string="Expanded Sidebar (px)"/><field name="theme_sidebar_expanded_width"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_sidebar_collapsed_width" string="Collapsed Sidebar (px)"/><field name="theme_sidebar_collapsed_width"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_topbar_height" string="Top Bar Height (px)"/><field name="theme_topbar_height"/></div>
+                            </div>
+                        </setting>
+
+                        <setting string="Workspace Behavior" help="Choose the default interface density and chatter behavior.">
+                            <div class="row o_atlas_settings_grid align-items-start">
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_density_mode" string="Default Density"/><field name="theme_density_mode"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_chatter_default_width" string="Chatter Width (px)"/><field name="theme_chatter_default_width"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_chatter_collapsed_by_default" string="Collapse Chatter"/><field name="theme_chatter_collapsed_by_default"/></div>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="Core Appearance" id="atlas_theme_appearance_settings">
+                        <setting string="Core Palette" help="Set the primary workspace surfaces and text colors.">
+                            <div class="row o_atlas_settings_grid align-items-start">
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_theme_primary" string="Primary"/><field name="theme_color_theme_primary" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_theme_background" string="Page Background"/><field name="theme_color_theme_background" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_surface_raised" string="Card Surface"/><field name="theme_surface_raised" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_border_color" string="Borders"/><field name="theme_border_color" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_theme_text" string="Primary Text"/><field name="theme_color_theme_text" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_theme_text_muted" string="Muted Text"/><field name="theme_color_theme_text_muted" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_theme_button_text" string="Text on Primary"/><field name="theme_color_theme_button_text" widget="color"/></div>
+                            </div>
+                        </setting>
+
+                        <setting string="Top Bar &amp; Search" help="Customize the top navigation and global search controls.">
+                            <div class="row o_atlas_settings_grid align-items-start">
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_surface_topbar" string="Top Bar Surface"/><field name="theme_surface_topbar" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_topbar_text" string="Top Bar Text"/><field name="theme_color_topbar_text" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_topbar_search_surface" string="Search Surface"/><field name="theme_color_topbar_search_surface" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_topbar_search_border" string="Search Border"/><field name="theme_color_topbar_search_border" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_topbar_search_text" string="Search Text"/><field name="theme_color_topbar_search_text" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_topbar_search_placeholder" string="Search Placeholder"/><field name="theme_color_topbar_search_placeholder" widget="color"/></div>
+                            </div>
+                        </setting>
+
+                        <setting string="Sidebar" help="Set the app navigation colors.">
+                            <div class="row o_atlas_settings_grid align-items-start">
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_appbar_background" string="Sidebar Surface"/><field name="theme_color_appbar_background" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_appbar_text" string="Sidebar Text"/><field name="theme_color_appbar_text" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_appbar_active" string="Sidebar Active"/><field name="theme_color_appbar_active" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_appsmenu_text" string="Apps Menu Text"/><field name="theme_color_appsmenu_text" widget="color"/></div>
+                            </div>
+                        </setting>
+
+                        <setting string="Interface Accents" help="Customize hover, focus, badge, and dashboard accents.">
+                            <div class="row o_atlas_settings_grid align-items-start">
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_hover_bg" string="Hover Surface"/><field name="theme_hover_bg" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_focus_ring" string="Focus Ring"/><field name="theme_focus_ring" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_systray_badge" string="Badge Surface"/><field name="theme_color_systray_badge" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_systray_badge_text" string="Badge Text"/><field name="theme_color_systray_badge_text" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_dashboard_tile" string="Purchase Dashboard Tile"/><field name="theme_color_dashboard_tile" widget="color"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_color_dashboard_tile_text" string="Purchase Dashboard Text"/><field name="theme_color_dashboard_tile_text" widget="color"/></div>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="Status Colors &amp; Design Scale" id="atlas_theme_design_settings">
+                        <setting string="Status Colors" help="Set semantic colors used by alerts, badges, and states.">
+                            <div class="row o_atlas_settings_grid align-items-start">
+                                <div class="col-lg-3 col-md-6 o_atlas_settings_item"><label for="color_info_light" string="Info"/><field name="color_info_light" widget="color"/></div>
+                                <div class="col-lg-3 col-md-6 o_atlas_settings_item"><label for="color_success_light" string="Success"/><field name="color_success_light" widget="color"/></div>
+                                <div class="col-lg-3 col-md-6 o_atlas_settings_item"><label for="color_warning_light" string="Warning"/><field name="color_warning_light" widget="color"/></div>
+                                <div class="col-lg-3 col-md-6 o_atlas_settings_item"><label for="color_danger_light" string="Danger"/><field name="color_danger_light" widget="color"/></div>
+                            </div>
+                            <button name="action_reset_theme_color_assets" icon="oi-arrow-right" type="object" string="Reset Status Colors" class="btn-link"/>
+                        </setting>
+
+                        <setting string="Shape &amp; Typography" help="Adjust shared corner radii and font sizes in pixels.">
+                            <div class="row o_atlas_settings_grid align-items-start">
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_radius_4" string="Small Radius (px)"/><field name="theme_radius_4"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_radius_8" string="Medium Radius (px)"/><field name="theme_radius_8"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_font_size_xs" string="Smallest Text (px)"/><field name="theme_font_size_xs"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_font_size_sm" string="Small Text (px)"/><field name="theme_font_size_sm"/></div>
+                                <div class="col-lg-4 col-md-6 o_atlas_settings_item"><label for="theme_font_size_md" string="Body Text (px)"/><field name="theme_font_size_md"/></div>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="Presets &amp; Branding" id="atlas_theme_branding_settings">
+                        <setting string="Theme Presets" help="Export or import runtime shell tokens as JSON. Compiled status colors are managed separately.">
+                            <div class="row o_atlas_settings_grid align-items-start">
+                                <div class="col-lg-5 col-md-6 o_atlas_settings_item"><label for="theme_preset_import_file" string="Preset File"/><field name="theme_preset_import_file" filename="theme_preset_import_filename"/></div>
+                                <div class="col-lg-7 col-md-6 o_atlas_settings_actions">
+                                    <button name="action_import_theme_preset" type="object" string="Import Preset" class="btn-secondary"/>
+                                    <button name="action_export_theme_preset" type="object" string="Export Preset" class="btn-primary"/>
+                                </div>
+                            </div>
+                        </setting>
+
+                        <setting string="Restore Defaults" help="Reset layout, appearance, status colors, and design scale to the shipped Atlas defaults.">
+                            <button
+                                name="action_reset_theme_settings"
+                                type="object"
+                                string="Reset Theme Settings"
+                                class="btn-outline-danger"
+                                icon="fa-undo"
+                                confirm="Reset all Atlas theme settings to their defaults? Company branding and uploaded images will be kept."
+                            />
+                        </setting>
+
+                        <setting string="Company Branding" company_dependent="1" help="Set company-specific branding for the Atlas shell and sign-in pages.">
+                            <div class="row o_atlas_settings_grid align-items-start">
+                                <div class="col-lg-6 col-md-6 o_atlas_settings_item"><label for="atlas_brand_subtitle" string="Brand Subtitle"/><field name="atlas_brand_subtitle"/></div>
+                                <div class="col-lg-6 col-md-6 o_atlas_settings_item"><label for="atlas_shell_badge" string="Shell Badge"/><field name="atlas_shell_badge"/></div>
+                                <div class="col-lg-6 col-md-6 o_atlas_settings_item"><label for="theme_auth_background_image" string="Sign-in Background"/><field name="theme_auth_background_image" widget="image" class="w-75"/></div>
+                                <div class="col-lg-6 col-md-6 o_atlas_settings_item"><label for="theme_favicon" string="Favicon"/><field name="theme_favicon" widget="image" class="oe_avatar"/></div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+	
+</odoo>

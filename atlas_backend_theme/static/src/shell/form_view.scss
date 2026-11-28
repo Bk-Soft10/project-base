@@ -1,0 +1,266 @@
+/* --------------------------------------------------------------------------
+   Form view width — Odoo caps `.o_form_sheet_bg` at 1534px and `.o_form_renderer`
+   at 2600px. On typical desktops (e.g. 1440–1920px main pane) that leaves a large
+   empty band beside the sheet, especially with a narrow or collapsed chatter column.
+   Under Atlas shell, let the sheet grow with the flex row up to the available width.
+   -------------------------------------------------------------------------- */
+
+.o_atlas_shell .o_form_view {
+    width: 100%;
+    max-width: 100%;
+}
+
+.o_atlas_shell .o_form_view .o_form_renderer {
+    width: 100%;
+    max-width: none !important;
+}
+
+.o_atlas_shell .o_form_view .o_form_sheet_bg {
+    max-width: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Brand-driven controls (Theme / ICP `--atlas-primary`)
+   Odoo generates `.btn-primary` with Bootstrap `--btn-*` variables (empty prefix).
+   Statusbar and notebook tabs use their own CSS variables from core SCSS.
+   -------------------------------------------------------------------------- */
+
+.o_atlas_shell .o_action_manager .btn.btn-primary {
+    /* Odoo backend buttons use an empty Bootstrap variable prefix: --btn-*. */
+    --btn-color: var(--atlas-text-inverse);
+    --btn-bg: var(--atlas-primary);
+    --btn-border-color: var(--atlas-primary);
+    --btn-hover-color: var(--atlas-text-inverse);
+    --btn-hover-bg: color-mix(in srgb, var(--atlas-primary) 90%, #0f172a);
+    --btn-hover-border-color: color-mix(in srgb, var(--atlas-primary) 90%, #0f172a);
+    --btn-active-color: var(--atlas-text-inverse);
+    --btn-active-bg: color-mix(in srgb, var(--atlas-primary) 82%, #0f172a);
+    --btn-active-border-color: color-mix(in srgb, var(--atlas-primary) 82%, #0f172a);
+    --btn-disabled-color: color-mix(in srgb, var(--atlas-text-inverse) 65%, transparent);
+    --btn-disabled-bg: color-mix(in srgb, var(--atlas-primary) 55%, #94a3b8);
+    --btn-disabled-border-color: color-mix(in srgb, var(--atlas-primary) 55%, #94a3b8);
+}
+
+.o_atlas_shell .o_action_manager .btn.btn-primary:focus-visible {
+    box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--atlas-primary) 30%, transparent);
+}
+
+.o_atlas_shell .o_field_statusbar > .o_statusbar_status {
+    --o-statusbar-border: var(--atlas-border-color);
+    --o-statusbar-background-active: color-mix(in srgb, var(--atlas-primary) 16%, var(--atlas-surface-raised, #ffffff));
+    --o-statusbar-border-active: var(--atlas-primary);
+    --o-statusbar-background-hover: color-mix(in srgb, var(--atlas-primary) 10%, var(--atlas-surface-raised, #ffffff));
+}
+
+.o_atlas_shell .o_field_statusbar .o_arrow_button.o_arrow_button_current:disabled,
+.o_atlas_shell .o_field_statusbar .o_arrow_button:active:not(.o_last) {
+    color: var(--atlas-primary);
+}
+
+.o_atlas_shell .o_form_view .nav.nav-tabs {
+    --nav-tabs-link-active-color: var(--atlas-primary);
+    --nav-tabs-link-hover-color: var(--atlas-primary);
+    --nav-tabs-link-active-bg: var(--atlas-surface-raised, #ffffff);
+    --nav-tabs-link-active-border-color: color-mix(in srgb, var(--atlas-primary) 38%, var(--atlas-border-color));
+    --nav-tabs-link-hover-border-color: color-mix(in srgb, var(--atlas-primary) 22%, var(--atlas-border-color));
+}
+
+/* --------------------------------------------------------------------------
+   Embedded x2many list views inside form views & notebooks
+   Must NOT have standalone card borders, box-shadows, or rounded wrappers.
+   -------------------------------------------------------------------------- */
+.o_atlas_shell .o_form_view .table-responsive,
+.o_atlas_shell .o_form_view .o_list_view .table-responsive,
+.o_atlas_shell .o_form_view .o_field_x2many .table-responsive,
+.o_atlas_shell .o_form_view .o_notebook .table-responsive {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+.o_atlas_shell .o_form_view .o_list_renderer,
+.o_atlas_shell .o_form_view .o_field_x2many .o_list_renderer,
+.o_atlas_shell .o_form_view .o_notebook .o_list_renderer {
+    border-radius: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Notebook Tabs
+   Modern clean underline tabs matching Atlas design system
+   -------------------------------------------------------------------------- */
+.o_atlas_shell .o_form_view .o_notebook {
+    .o_notebook_headers {
+        border-bottom: 1px solid var(--atlas-border-color);
+        margin-bottom: 8px;
+
+        .nav.nav-tabs {
+            border-bottom: none;
+            gap: 4px;
+            background: transparent;
+
+            .nav-item {
+                margin: 0;
+
+                .nav-link {
+                    font-size: 13px;
+                    font-weight: 500;
+                    color: var(--atlas-text-secondary, #64748b);
+                    background: transparent;
+                    border: none;
+                    border-bottom: 2px solid transparent;
+                    border-radius: 0;
+                    padding: 8px 14px;
+                    transition: color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+
+                    &:hover:not(.active):not(:disabled) {
+                        color: var(--atlas-text-primary, #0f172a);
+                        border-bottom-color: color-mix(in srgb, var(--atlas-primary) 30%, transparent);
+                    }
+
+                    &.active {
+                        color: var(--atlas-primary, #1d4ed8) !important;
+                        font-weight: 600;
+                        background: transparent !important;
+                        border-bottom-color: var(--atlas-primary, #1d4ed8) !important;
+                    }
+
+                    &:focus-visible {
+                        outline: none;
+                        box-shadow: none;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Tax Mode Selector & Selection Badges
+   Replace Odoo purple with theme brand styling
+   -------------------------------------------------------------------------- */
+.o_atlas_shell .tax_mode_badge {
+    .btn-group {
+        display: inline-flex;
+        background: var(--atlas-surface-subtle, #f1f5f9);
+        border: 1px solid var(--atlas-border-color, #e2e8f0);
+        border-radius: 8px;
+        padding: 2px;
+        gap: 2px;
+    }
+
+    .o_selection_badge {
+        margin: 0 !important;
+        padding: 3px 10px !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+        border-radius: 6px !important;
+        border: 1px solid transparent !important;
+        color: var(--atlas-text-secondary, #64748b) !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        transition: all 0.15s ease-in-out;
+        cursor: pointer;
+
+        &:hover:not(.active) {
+            color: var(--atlas-text-primary, #0f172a) !important;
+            background: color-mix(in srgb, var(--atlas-text-primary) 6%, transparent) !important;
+        }
+
+        &.active {
+            color: var(--atlas-primary, #1d4ed8) !important;
+            background: var(--atlas-surface-raised, #ffffff) !important;
+            font-weight: 600 !important;
+            border-color: color-mix(in srgb, var(--atlas-primary) 28%, var(--atlas-border-color)) !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+        }
+    }
+}
+
+// Global active styling for selection badges and secondary button toggles
+.o_atlas_shell .o_selection_badge.active,
+.o_atlas_shell .btn.btn-outline-secondary.active,
+.o_atlas_shell .btn-group > .btn.btn-outline-secondary.active {
+    --btn-active-bg: color-mix(in srgb, var(--atlas-primary) 12%, var(--atlas-surface-raised, #ffffff));
+    --btn-active-border-color: var(--atlas-primary);
+    --btn-active-color: var(--atlas-primary);
+    background-color: color-mix(in srgb, var(--atlas-primary) 12%, var(--atlas-surface-raised, #ffffff)) !important;
+    border-color: var(--atlas-primary) !important;
+    color: var(--atlas-primary) !important;
+}
+
+.o_atlas_shell .o_selection_badge.active.focus {
+    outline: 2px solid var(--atlas-primary) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Embedded x2many List Table & Controls
+   -------------------------------------------------------------------------- */
+.o_atlas_shell .o_form_view .o_field_x2many .o_list_table {
+    border-bottom: 1px solid var(--atlas-border-color);
+
+    thead th {
+        font-size: var(--atlas-font-size-xs, 11px);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--atlas-text-muted, #64748b);
+        border-bottom: 1px solid var(--atlas-border-color);
+        background: transparent;
+        padding: 8px 10px;
+    }
+
+    tbody tr {
+        border-bottom: 1px solid var(--atlas-border-color);
+
+        &:hover {
+            background-color: color-mix(in srgb, var(--atlas-primary) 4%, transparent);
+        }
+
+        td {
+            padding: 8px 10px;
+            font-size: 13px;
+            color: var(--atlas-text-primary);
+            vertical-align: middle;
+        }
+    }
+}
+
+.o_atlas_shell .o_field_x2many_list_row_add .btn-link {
+    color: var(--atlas-primary, #1d4ed8);
+    font-weight: 600;
+    font-size: 13px;
+    padding: 6px 10px;
+    text-decoration: none;
+
+    &:hover {
+        color: color-mix(in srgb, var(--atlas-primary) 85%, #000000);
+        text-decoration: underline;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Subtotal & Summary Footer
+   -------------------------------------------------------------------------- */
+.o_atlas_shell .o_form_view .oe_subtotal_footer {
+    border-top: 1px solid var(--atlas-border-color);
+    padding-top: 12px;
+
+    .oe_subtotal_footer_separator {
+        font-weight: 700;
+        color: var(--atlas-text-primary);
+        border-top: 1px solid var(--atlas-border-color);
+        padding-top: 4px;
+    }
+
+    td {
+        padding: 4px 8px;
+    }
+}
+
+/* Ultra-wide: optional readability cap — use literal CSS min(); Sass min() cannot mix % and px. */
+@media (min-width: 2400px) {
+    .o_atlas_shell .o_form_view .o_form_sheet_bg {
+        max-width: #{"min(100%, 2200px)"} !important;
+    }
+}

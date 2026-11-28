@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <record id="view_employee_form_muqeem" model="ir.ui.view">
+        <field name="name">hr.employee.form.muqeem</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_muqeem_requests" type="object" class="oe_stat_button" icon="fa-id-card" groups="dh_muqeem.group_muqeem_user">
+                    <field name="muqeem_request_count" widget="statinfo" string="Muqeem"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Muqeem" name="muqeem" groups="dh_muqeem.group_muqeem_user">
+                    <div name="muqeem_new_request" class="mb-4">
+                        <h5 class="mb-3">New Muqeem Request</h5>
+                        <div class="d-flex align-items-start mb-1">
+                            <span class="o_form_label pt-1" style="flex: 0 0 150px;">Exit Re-Entry</span>
+                            <div class="d-flex flex-wrap" style="flex: 1 1 auto;">
+                                <button name="action_new_muqeem_request" type="object" string="Issue" class="btn btn-primary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'er_issue'}"/>
+                                <button name="action_new_muqeem_request" type="object" string="Extend" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'er_extend'}"/>
+                                <button name="action_new_muqeem_request" type="object" string="Cancel" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'er_cancel'}"/>
+                                <button name="action_new_muqeem_request" type="object" string="Reprint" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'er_reprint'}"/>
+                            </div>                        </div>
+                        <div class="d-flex align-items-start mb-1">
+                            <span class="o_form_label pt-1" style="flex: 0 0 150px;">Final Exit</span>
+                            <div class="d-flex flex-wrap" style="flex: 1 1 auto;">
+                                <button name="action_new_muqeem_request" type="object" string="Issue" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'fe_issue'}"/>
+                                <button name="action_new_muqeem_request" type="object" string="Cancel" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'fe_cancel'}"/>
+                            </div>                        </div>
+                        <div class="d-flex align-items-start mb-1">
+                            <span class="o_form_label pt-1" style="flex: 0 0 150px;">Iqama</span>
+                            <div class="d-flex flex-wrap" style="flex: 1 1 auto;">
+                                <button name="action_new_muqeem_request" type="object" string="Renew" class="btn btn-primary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'iqama_renew'}"/>
+                                <button name="action_new_muqeem_request" type="object" string="Transfer" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'iqama_transfer'}"/>
+                                <button name="action_new_muqeem_request" type="object" string="Report Missing" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'iqama_missing'}"/>
+                                <button name="action_new_muqeem_request" type="object" string="Replacement" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'iqama_replace'}"/>
+                                <button name="action_new_muqeem_request" type="object" string="Drop Resident" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'iqama_drop'}"/>
+                            </div>                        </div>
+                        <div class="d-flex align-items-start mb-1">
+                            <span class="o_form_label pt-1" style="flex: 0 0 150px;">Passport &amp; Profile</span>
+                            <div class="d-flex flex-wrap" style="flex: 1 1 auto;">
+                                <button name="action_new_muqeem_request" type="object" string="Extend Passport" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'passport_extend'}"/>
+                                <button name="action_new_muqeem_request" type="object" string="Renew Passport" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'passport_renew'}"/>
+                                <button name="action_new_muqeem_request" type="object" string="Update Translated Name" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'name_update'}"/>
+                                <button name="action_new_muqeem_request" type="object" string="Check Occupation Approval" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'occ_check'}"/>
+                                <button name="action_new_muqeem_request" type="object" string="Change Occupation" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'occ_change'}"/>
+                            </div>                        </div>
+                        <div class="d-flex align-items-start mb-1">
+                            <span class="o_form_label pt-1" style="flex: 0 0 150px;">Reports</span>
+                            <div class="d-flex flex-wrap" style="flex: 1 1 auto;">
+                                <button name="action_new_muqeem_request" type="object" string="Muqeem Report" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'rpt_muqeem'}"/>
+                                <button name="action_new_muqeem_request" type="object" string="Travel Records" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'rpt_travel'}"/>
+                            </div>                        </div>
+                        <div class="d-flex align-items-start mb-1" invisible="not muqeem_border_number">
+                            <span class="o_form_label pt-1" style="flex: 0 0 150px;">Visitor</span>
+                            <div class="d-flex flex-wrap" style="flex: 1 1 auto;">
+                                <button name="action_new_muqeem_request" type="object" string="Issue Iqama" class="btn btn-primary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'iqama_issue'}"/>
+                                <button name="action_new_muqeem_request" type="object" string="Extend Visit Visa" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'visit_extend'}"/>
+                                <button name="action_new_muqeem_request" type="object" string="Final Exit (Probation)" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'fe_probation'}"/>
+                                <button name="action_new_muqeem_request" type="object" string="Visitor Report" class="btn btn-secondary btn-sm me-1 mr-1 mb-1" context="{'muqeem_service': 'rpt_visitor'}"/>
+                            </div>                        </div>
+                    </div>
+                    <group>
+                        <group string="Identity">
+                            <field name="muqeem_iqama_number" placeholder="2XXXXXXXXX"/>
+                            <field name="muqeem_border_number" placeholder="3/4/5XXXXXXXXX"/>
+                            <field name="muqeem_translated_name"/>
+                            <field name="muqeem_occupation"/>
+                            <field name="muqeem_sandbox_employee"/>
+                        </group>
+                        <group string="Iqama">
+                            <field name="muqeem_iqama_expiry_date"/>
+                            <field name="muqeem_iqama_expiry_hijri"/>
+                        </group>
+                    </group>
+                    <separator string="Requests"/>
+                    <field name="muqeem_request_ids" readonly="1" nolabel="1">
+                        <list decoration-success="state == 'done'" decoration-danger="state == 'failed'" decoration-muted="state == 'draft'">
+                            <field name="name"/>
+                            <field name="service"/>
+                            <field name="result_visa_number"/>
+                            <field name="sent_date"/>
+                            <field name="is_sandbox" optional="hide"/>
+                            <field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state == 'failed'"/>
+                        </list>
+                    </field>
+                    <div class="mt-3" groups="dh_muqeem.group_muqeem_manager">
+                        <button name="action_muqeem_erase_personal_data" type="object" string="Erase Muqeem Personal Data" icon="fa-user-times" class="btn-link text-danger" confirm="For a data erasure request: delete this employee's open Muqeem requests and remove identity numbers, names, raw data and documents from the others. Dates, services and requesters stay as an audit trail. This cannot be undone. Continue?"/>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

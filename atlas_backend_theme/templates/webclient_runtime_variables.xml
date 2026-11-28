@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Atlas: runtime CSS variables after web.assets_* so ICP values win over SCSS :root. -->
+<odoo>
+
+    <template id="AtlasRuntimeCssVariables" name="Atlas runtime CSS variables">
+        <t t-set="icp" t-value="request.env['ir.config_parameter'].sudo()"/>
+        <t t-set="_is_dark" t-value="request.cookies.get('color_scheme') == 'dark'"/>
+        <t t-set="_primary" t-value="icp.get_str('atlas_backend_theme.color_theme_primary', '#1D4ED8')"/>
+        <t t-set="_page_bg" t-value="'#111827' if _is_dark else icp.get_str('atlas_backend_theme.color_theme_background', '#F3F5FB')"/>
+        <t t-set="_raised" t-value="'#1F2937' if _is_dark else icp.get_str('atlas_backend_theme.surface_raised', '#FFFFFF')"/>
+        <t t-set="_topbar" t-value="'#171F2E' if _is_dark else (icp.get_str('atlas_backend_theme.surface_topbar') or '#FFFFFF')"/>
+        <t t-set="_text_primary" t-value="'#E5E7EB' if _is_dark else icp.get_str('atlas_backend_theme.color_theme_text', '#0F172A')"/>
+        <t t-set="_text_muted" t-value="'#A5B4C8' if _is_dark else icp.get_str('atlas_backend_theme.color_theme_text_muted', '#6F7D95')"/>
+        <t t-set="_topbar_text" t-value="'#CBD5E1' if _is_dark else (icp.get_str('atlas_backend_theme.color_topbar_text') or icp.get_str('atlas_backend_theme.color_theme_text_muted', '#6F7D95'))"/>
+        <t t-set="_border" t-value="'#334155' if _is_dark else icp.get_str('atlas_backend_theme.border_color', '#E3E8F3')"/>
+        <t t-set="_hover" t-value="'#263449' if _is_dark else icp.get_str('atlas_backend_theme.hover_bg', '#EDF3FF')"/>
+        <t t-set="_search_surface" t-value="'#0F172A' if _is_dark else icp.get_str('atlas_backend_theme.color_topbar_search_surface', '#F7F9FD')"/>
+        <t t-set="_search_border" t-value="'#334155' if _is_dark else (icp.get_str('atlas_backend_theme.color_topbar_search_border') or icp.get_str('atlas_backend_theme.border_color', '#E3E8F3'))"/>
+        <t t-set="_search_text" t-value="'#E5E7EB' if _is_dark else (icp.get_str('atlas_backend_theme.color_topbar_search_text') or icp.get_str('atlas_backend_theme.color_theme_text', '#0F172A'))"/>
+        <t t-set="_search_placeholder" t-value="'#94A3B8' if _is_dark else (icp.get_str('atlas_backend_theme.color_topbar_search_placeholder') or icp.get_str('atlas_backend_theme.color_theme_text_muted', '#6F7D95'))"/>
+        <t t-set="_focus_ring" t-value="'rgba(96, 165, 250, 0.34)' if _is_dark else icp.get_str('atlas_backend_theme.focus_ring', 'rgba(29, 91, 226, 0.26)')"/>
+        <t t-set="_badge" t-value="icp.get_str('atlas_backend_theme.color_systray_badge') or _primary"/>
+        <t t-set="_badge_text" t-value="icp.get_str('atlas_backend_theme.color_systray_badge_text', '#FFFFFF')"/>
+        <t t-set="_dash_tile" t-value="icp.get_str('atlas_backend_theme.color_dashboard_tile') or _primary"/>
+        <t t-set="_dash_tile_text" t-value="icp.get_str('atlas_backend_theme.color_dashboard_tile_text', '#FFFFFF')"/>
+        <t t-set="_sidebar_bg" t-value="'#0F172A' if _is_dark else icp.get_str('atlas_backend_theme.color_appbar_background', '#071B83')"/>
+        <t t-set="_sidebar_text" t-value="'#94A3B8' if _is_dark else icp.get_str('atlas_backend_theme.color_appbar_text', '#E5EAFF')"/>
+        <t t-set="_sidebar_active" t-value="'#60A5FA' if _is_dark else icp.get_str('atlas_backend_theme.color_appbar_active', '#FFFFFF')"/>
+        <t t-set="_appsmenu_text" t-value="'#CBD5E1' if _is_dark else icp.get_str('atlas_backend_theme.color_appsmenu_text', '#E5EAFF')"/>
+        <style id="atlas_runtime_css_variables">
+                :root,
+                .o_web_client {
+                    --atlas-primary: <t t-out="_primary"/>;
+                    --atlas-surface-bg: <t t-out="_page_bg"/>;
+                    --atlas-text-primary: <t t-out="_text_primary"/>;
+                    --atlas-text-muted: <t t-out="_text_muted"/>;
+                    --atlas-text-inverse: <t t-out="icp.get_str('atlas_backend_theme.color_theme_button_text', '#F8FAFC')"/>;
+                    --atlas-surface-sidebar: <t t-out="_sidebar_bg"/>;
+                    --atlas-surface-raised: <t t-out="_raised"/>;
+                    --atlas-surface-topbar: <t t-out="_topbar"/>;
+                    --atlas-topbar-text: <t t-out="_topbar_text"/>;
+                    --atlas-search-surface: <t t-out="_search_surface"/>;
+                    --atlas-search-border: <t t-out="_search_border"/>;
+                    --atlas-search-text: <t t-out="_search_text"/>;
+                    --atlas-search-placeholder: <t t-out="_search_placeholder"/>;
+                    --atlas-sidebar-text: <t t-out="_sidebar_text"/>;
+                    --atlas-sidebar-active: <t t-out="_sidebar_active"/>;
+                    --atlas-appsmenu-text: <t t-out="_appsmenu_text"/>;
+                    --atlas-border-color: <t t-out="_border"/>;
+                    --atlas-hover-bg: <t t-out="_hover"/>;
+                    --atlas-focus-ring: <t t-out="_focus_ring"/>;
+                    --atlas-radius-4: <t t-out="icp.get_str('atlas_backend_theme.radius_4', '4')"/>px;
+                    --atlas-radius-6: <t t-out="icp.get_str('atlas_backend_theme.radius_6', '6')"/>px;
+                    --atlas-radius-8: <t t-out="icp.get_str('atlas_backend_theme.radius_8', '8')"/>px;
+                    --atlas-font-size-xs: <t t-out="icp.get_str('atlas_backend_theme.font_size_xs', '12')"/>px;
+                    --atlas-font-size-sm: <t t-out="icp.get_str('atlas_backend_theme.font_size_sm', '13')"/>px;
+                    --atlas-font-size-md: <t t-out="icp.get_str('atlas_backend_theme.font_size_md', '14')"/>px;
+                    --atlas-shell-sidebar-expanded: <t t-out="icp.get_str('atlas_backend_theme.shell_sidebar_expanded', '224')"/>px;
+                    --atlas-shell-sidebar-collapsed: <t t-out="icp.get_str('atlas_backend_theme.shell_sidebar_collapsed', '68')"/>px;
+                    --atlas-shell-topbar-height: <t t-out="icp.get_str('atlas_backend_theme.shell_topbar_height', '52')"/>px;
+                    --atlas-chatter-width: <t t-out="icp.get_str('atlas_backend_theme.chatter_default_width', '360')"/>px;
+                    --atlas-systray-badge-bg: <t t-out="_badge"/>;
+                    --atlas-systray-badge-text: <t t-out="_badge_text"/>;
+                    --atlas-dashboard-tile-bg: <t t-out="_dash_tile"/>;
+                    --atlas-dashboard-tile-text: <t t-out="_dash_tile_text"/>;
+                }
+        </style>
+    </template>
+
+    <template id="webclient_bootstrap_runtime_css" inherit_id="web.webclient_bootstrap">
+        <xpath expr="//t[@t-call='web.conditional_assets_tests']" position="after">
+            <t t-call="atlas_backend_theme.AtlasRuntimeCssVariables"/>
+        </xpath>
+    </template>
+
+</odoo>

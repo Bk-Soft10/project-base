@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <record id="view_muqeem_activation_wizard_form" model="ir.ui.view">
+        <field name="name">muqeem.activation.wizard.form</field>
+        <field name="model">muqeem.activation.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="state" invisible="1"/>
+                <field name="gateway_ready" invisible="1"/>
+                <field name="renew_due" invisible="1"/>
+                <div class="alert alert-success" role="status" invisible="state != 'active'">
+                    <strong>Activated</strong>
+                    <span invisible="not activated_email"> for <field name="activated_email" class="d-inline" readonly="1"/></span>
+                    <span invisible="not activated_on"> on <field name="activated_on" class="d-inline" readonly="1"/></span>
+                    <span invisible="not expires_on"> · valid until <field name="expires_on" class="d-inline" readonly="1"/></span>
+                </div>
+                <div class="alert alert-warning" role="status" invisible="state == 'active'">
+                    <field name="status_message" readonly="1"/>
+                    <span invisible="state != 'expired' or not expires_on"> (<field name="expires_on" class="d-inline" readonly="1"/>)</span>
+                </div>
+                <div class="alert alert-info" role="status" invisible="state != 'active' or not renew_due">
+                    The annual subscription ends soon. Renew below: the new year is added to the current end date.
+                </div>
+                <group string="1. Pay to activate (annual subscription)" invisible="state != 'missing'">
+                    <div colspan="2" class="mb-2" invisible="not price_text">
+                        <span class="fw-bold font-weight-bold">Price: </span><field name="price_text" class="d-inline fw-bold font-weight-bold" readonly="1"/><span> per year</span>
+                    </div>
+                    <field name="pay_email" placeholder="you@company.com"/>
+                    <field name="pay_mobile" placeholder="05XXXXXXXX"/>
+                    <field name="pay_company"/>
+                    <div colspan="2">
+                        <button name="action_pay" type="object" string="Pay Now" class="btn-primary" icon="fa-credit-card"/>
+                        <span class="text-muted ms-2 ml-2">The secure payment page opens in a new tab (card or Apple Pay). Your activation code is shown there and sent by email.</span>
+                    </div>
+                </group>
+                <group string="Renew for another year" invisible="not renew_due">
+                    <div colspan="2" class="mb-2" invisible="not price_text">
+                        <span class="fw-bold font-weight-bold">Price: </span><field name="price_text" class="d-inline fw-bold font-weight-bold" readonly="1"/><span> per year</span>
+                    </div>
+                    <div colspan="2" class="text-muted">No new code is needed: once paid, this database picks up the renewal by itself. You can also press Check Renewal.</div>
+                    <field name="pay_email" placeholder="you@company.com"/>
+                    <field name="pay_mobile" placeholder="05XXXXXXXX"/>
+                    <field name="pay_company"/>
+                    <div colspan="2">
+                        <button name="action_pay" type="object" string="Renew: Pay Now" class="btn-primary" icon="fa-credit-card"/>
+                        <button name="action_refresh" type="object" string="Check Renewal" class="btn-secondary ms-2 ml-2" icon="fa-refresh"/>
+                    </div>
+                </group>
+                <group string="2. Enter your activation code" invisible="state not in ('missing', 'other_database', 'revoked')">
+                    <field name="code" placeholder="MUQ-XXXX-XXXX-XXXX-XXXX"/>
+                    <field name="code_email" placeholder="The email used for the payment"/>
+                    <div colspan="2">
+                        <button name="action_activate" type="object" string="Activate" class="btn-primary"/>
+                    </div>
+                </group>
+                <field name="muqeem_login_user" invisible="1"/>
+                <group string="Connect to Muqeem" invisible="state != 'active' or muqeem_login_user">
+                    <div colspan="2" class="mb-2">
+                        <p class="mb-1">Muqeem only accepts requests made by one of your establishment's Muqeem users. <strong>Do not use your main Muqeem account.</strong></p>
+                        <ol class="mb-1 ps-3">
+                            <li>In Muqeem (muqeem.sa), create a new user for this integration, for example "Odoo integration".</li>
+                            <li>Give it only the services you will use from Odoo.</li>
+                            <li>Enter that user's username and password here.</li>
+                        </ol>
+                        <p class="text-muted mb-1">Muqeem checks the login before it is saved. The password is encrypted, cannot be viewed again (by you or by Digital Harbor) and is not stored in this database. You can remove it here at any time, or disable the user in Muqeem.</p>
+                        <p class="text-muted mb-0" dir="rtl" lang="ar">لا تستخدم حساب مقيم الرئيسي. أنشئ في مقيم مستخدماً خاصاً بهذا الربط بالصلاحيات التي تحتاجها فقط، ثم أدخل بياناته هنا. تُحفظ كلمة المرور مشفّرة ولا يمكن عرضها، ويمكنك حذفها أو إيقاف المستخدم في مقيم في أي وقت.</p>
+                    </div>
+                    <field name="muqeem_username" placeholder="e.g. odoo-integration"/>
+                    <field name="muqeem_password" password="True"/>
+                    <div colspan="2">
+                        <button name="action_save_credentials" type="object" string="Connect" class="btn-primary" icon="fa-plug"/>
+                    </div>
+                </group>
+                <group string="Muqeem connection" invisible="state != 'active' or not muqeem_login_user">
+                    <div colspan="2">
+                        <span>Connected with the Muqeem user </span><strong><field name="muqeem_login_user" class="d-inline" readonly="1"/></strong>
+                        <span invisible="not muqeem_login_date"> since <field name="muqeem_login_date" class="d-inline" readonly="1"/></span>
+                    </div>
+                    <div colspan="2" class="text-muted">To use another user, remove this one and connect the new one. Removing deletes the login from Digital Harbor at once; Muqeem requests stop until a user is connected again.</div>
+                    <div colspan="2">
+                        <button name="action_remove_credentials" type="object" string="Remove Muqeem Login" class="btn-secondary" icon="fa-trash" confirm="Remove the Muqeem login? Muqeem requests will stop until you connect a user again."/>
+                    </div>
+                </group>
+                <details class="text-muted small mt-2">
+                    <summary>Data protection</summary>
+                    <p class="mt-2 mb-1">Requests to Muqeem are sent over encrypted connections (TLS 1.2+) through Digital Harbor, the integrator registered with Elm, and every request is signed with this database's key. Digital Harbor does not store employees' names, identity numbers or documents: it keeps only the login of the Muqeem user you connected (encrypted, removable at any time) and technical records (service, time, result) for security and support.</p>
+                    <p class="mb-0">In this database, Muqeem personal data is kept for the period set in Settings &gt; Muqeem &gt; Data Protection, and can be erased per employee from the employee's Muqeem tab. The licence check sends only the activation code, this database's ID and the payer's email.</p>
+                </details>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_muqeem_activation" model="ir.actions.act_window">
+        <field name="name">Muqeem Activation</field>
+        <field name="res_model">muqeem.activation.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

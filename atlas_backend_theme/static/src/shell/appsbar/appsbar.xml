@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="atlas_backend_theme.shell.AppsBar">
+        <div class="o_atlas_sidebar_backdrop d-lg-none" t-on-click="this.closeSidebar" aria-hidden="true"/>
+        <nav class="tt_apps_sidebar_panel o_atlas_sidebar_panel" t-on-keydown="this.onSidebarKeydown" aria-label="Applications">
+            <div class="tt_apps_sidebar o_atlas_sidebar">
+                <div class="o_atlas_sidebar_header">
+                    <button
+                        type="button"
+                        class="o_atlas_sidebar_brand"
+                        t-on-click="this.openWorkspaceFromBrand"
+                        t-att-title="this.workspaceBrandTitle"
+                        t-att-aria-label="this.workspaceBrandTitle"
+                    >
+                        <div class="o_atlas_sidebar_brand_icon">
+                            <img
+                                t-if="this.companyLogoUrl"
+                                class="o_atlas_sidebar_brand_logo"
+                                t-att-src="this.companyLogoUrl"
+                                t-att-alt="this.user.activeCompany.name"
+                            />
+                            <i t-else="" class="fa fa-building-o" aria-hidden="true"/>
+                        </div>
+                        <div class="o_atlas_sidebar_brand_text">
+                            <span class="o_atlas_sidebar_brand_name" t-out="this.user.activeCompany.name"/>
+                            <span
+                                t-if="this.user.activeCompany.atlas_brand_subtitle"
+                                class="o_atlas_sidebar_brand_subtitle"
+                                t-out="this.user.activeCompany.atlas_brand_subtitle"
+                            />
+                        </div>
+                    </button>
+                    <div class="o_atlas_sidebar_separator" role="presentation"/>
+                </div>
+                <div class="o_atlas_sidebar_menu_viewport">
+                    <ul class="tt_apps_sidebar_menu o_atlas_sidebar_menu" role="menu">
+                        <t t-foreach="this.appMenuService.getAppsMenuItems()" t-as="app" t-key="app.id">
+                            <li role="none" t-attf-class="nav-item o_atlas_sidebar_item {{ app.id === this.appMenuService.getCurrentApp()?.id ? 'active' : '' }}">
+                                <a
+                                    t-att-href="app.href"
+                                    t-att-data-menu-id="app.id"
+                                    t-att-data-menu-xmlid="app.xmlid"
+                                    t-att-data-action-id="app.actionID"
+                                    t-att-title="app.label"
+                                    t-att-aria-label="app.label"
+                                    t-on-click.prevent="() => this._onAppClick(app)"
+                                    class="nav-link o_atlas_sidebar_link"
+                                    role="menuitem"
+                                >
+                                    <img
+                                        t-if="app.webIconData"
+                                        class="tt_apps_sidebar_icon o_atlas_sidebar_icon"
+                                        t-att-src="app.webIconData"
+                                        alt=""
+                                    />
+                                    <i
+                                        t-elif="app.atlasIcon"
+                                        class="fa o_atlas_sidebar_icon o_atlas_symbol_icon"
+                                        t-att-class="app.atlasIcon.fa"
+                                        t-att-data-tone="app.atlasIcon.tone"
+                                        aria-hidden="true"
+                                    />
+                                    <img
+                                        t-else=""
+                                        class="tt_apps_sidebar_icon o_atlas_sidebar_icon"
+                                        src="/base/static/description/icon.png"
+                                        alt=""
+                                    />
+                                    <span class="tt_apps_sidebar_name o_atlas_sidebar_name">
+                                        <t t-out="app.label"/>
+                                    </span>
+                                </a>
+                            </li>
+                        </t>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </t>
+
+</templates>

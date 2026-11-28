@@ -1,0 +1,784 @@
+.o_web_client {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_web_client *,
+    .o_web_client *::before,
+    .o_web_client *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.o_atlas_navbar {
+    background: transparent;
+    border-bottom: none;
+    color: var(--atlas-text-primary);
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+}
+
+.o_atlas_topbar {
+    min-height: var(--atlas-shell-topbar-height);
+    padding: 6px 10px;
+    background: var(--atlas-surface-topbar);
+    border: 1px solid var(--atlas-border-color);
+    border-radius: var(--atlas-radius-8);
+    box-shadow: var(--atlas-shadow-sm);
+    align-items: center;
+    gap: 12px;
+    backdrop-filter: blur(4px);
+}
+
+/* Core `.o_main_navbar` sets `min-width: min-content` from md up, which blocks flex shrink
+   and lets the greeting squeeze systray / user menu off-screen on narrow desktops. */
+.o_atlas_topbar.o_main_navbar {
+    @media (min-width: 768px) {
+        min-width: 0 !important;
+    }
+}
+
+.o_atlas_topbar_left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: #{"min(46vw, 480px)"};
+    overflow: hidden;
+}
+
+.o_atlas_sidebar_toggle {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--atlas-radius-8);
+    background: transparent;
+    color: var(--atlas-topbar-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.o_atlas_sidebar_toggle:hover {
+    background: var(--atlas-hover-bg);
+    color: var(--atlas-text-primary);
+}
+
+.o_atlas_topbar :is(button, a[href]):focus-visible,
+.o_atlas_subnav :is(button, a[href]):focus-visible {
+    outline: 2px solid var(--atlas-focus-ring);
+    outline-offset: 2px;
+}
+
+.o_atlas_topbar_divider {
+    width: 1px;
+    height: 22px;
+    background: var(--atlas-border-color);
+    opacity: 0.8;
+}
+
+.o_atlas_context {
+    display: none;
+    flex-direction: column;
+    line-height: 1.1;
+    min-width: 0;
+    flex: 1 1 auto;
+    max-width: 100%;
+    overflow: hidden;
+    padding-right: 2px;
+}
+
+@media (min-width: 768px) {
+    .o_atlas_context {
+        display: flex;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .o_atlas_context_section {
+        display: none;
+    }
+
+    .o_atlas_context_app {
+        font-size: 17px;
+    }
+
+    .o_atlas_topbar_left {
+        max-width: #{"min(38vw, 360px)"};
+    }
+}
+
+.o_atlas_context_app {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--atlas-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.o_atlas_context_section {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--atlas-topbar-text);
+    white-space: nowrap;
+}
+
+.o_atlas_topbar_search {
+    flex: 1 1 auto;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    display: flex;
+}
+
+.o_atlas_topbar_search_inner {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+}
+
+.o_atlas_global_search {
+    width: 100%;
+    border: 1px solid var(--atlas-search-border);
+    border-radius: var(--atlas-radius-8);
+    background: var(--atlas-search-surface);
+    color: var(--atlas-search-text);
+    min-height: 0;
+    padding: 5px 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: var(--atlas-font-size-sm);
+    line-height: 1.25;
+    transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.o_atlas_global_search:hover {
+    border-color: color-mix(in srgb, var(--atlas-primary) 20%, var(--atlas-search-border));
+    color: var(--atlas-search-text);
+    background: var(--atlas-search-surface);
+}
+
+.o_atlas_global_search_inline {
+    cursor: pointer;
+}
+
+button.o_atlas_global_search_trigger {
+    appearance: none;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    cursor: pointer;
+    width: 100%;
+}
+
+.o_atlas_global_search_trigger:focus-visible {
+    outline: 2px solid var(--atlas-focus-ring);
+    outline-offset: 1px;
+}
+
+.o_atlas_global_search_inline .o_atlas_global_search_text {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+    color: var(--atlas-search-placeholder);
+}
+
+.o_atlas_global_search_inline .o_atlas_global_search_kbd {
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.o_atlas_global_search > .fa-search,
+.o_atlas_global_search > .oi {
+    color: var(--atlas-search-placeholder);
+}
+
+.o_atlas_global_search kbd {
+    border: 1px solid color-mix(in srgb, var(--atlas-search-border) 92%, white);
+    border-radius: var(--atlas-radius-4);
+    padding: 2px 6px;
+    background: color-mix(in srgb, var(--atlas-search-surface) 90%, white);
+    font-size: var(--atlas-font-size-xs);
+    line-height: 1.2;
+    color: var(--atlas-search-text);
+}
+
+.o_atlas_global_search_mobile {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--atlas-radius-8);
+    color: var(--atlas-topbar-text);
+}
+
+.o_atlas_global_search_mobile:hover {
+    background: var(--atlas-hover-bg);
+    color: var(--atlas-text-primary);
+}
+
+/* Mobile: command palette entry is icon-only (placeholder + shortcut hidden). */
+@media (max-width: 767.98px) {
+    .o_atlas_topbar_search {
+        flex: 1 1 auto;
+        min-width: 0;
+        justify-content: center;
+    }
+
+    .o_atlas_topbar_search_inner {
+        width: auto;
+        max-width: none;
+    }
+
+    .o_atlas_topbar_search .o_atlas_global_search {
+        width: 34px;
+        height: 34px;
+        min-height: 34px;
+        padding: 0;
+        justify-content: center;
+        gap: 0;
+    }
+
+    .o_atlas_topbar_search button.o_atlas_global_search_trigger {
+        width: 34px;
+        min-width: 34px;
+        justify-content: center;
+    }
+
+    .o_atlas_topbar_search .o_atlas_global_search_text,
+    .o_atlas_topbar_search .o_atlas_global_search_kbd {
+        display: none !important;
+    }
+}
+
+.o_atlas_topbar_right {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    flex: 0 0 auto;
+    flex-shrink: 0;
+}
+
+.o_atlas_color_scheme_toggle {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--atlas-radius-8, 8px);
+    background: transparent;
+    color: var(--atlas-topbar-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 160ms cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 160ms cubic-bezier(0.4, 0, 0.2, 1),
+                color 160ms cubic-bezier(0.4, 0, 0.2, 1),
+                transform 120ms ease;
+
+    &:hover {
+        background: var(--atlas-hover-bg);
+        color: var(--atlas-text-primary);
+        border-color: var(--atlas-border-color);
+    }
+
+    &:active {
+        transform: scale(0.92);
+    }
+
+    .o_atlas_theme_icon {
+        width: 17px;
+        height: 17px;
+        display: block;
+        transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+                    color 160ms ease,
+                    filter 160ms ease;
+    }
+
+    .o_atlas_icon_sun {
+        color: #f59e0b;
+        filter: drop-shadow(0 0 3px rgba(245, 158, 11, 0.35));
+    }
+
+    .o_atlas_icon_moon {
+        color: var(--atlas-topbar-text);
+    }
+
+    &:hover .o_atlas_icon_sun {
+        transform: rotate(45deg) scale(1.1);
+        filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6));
+    }
+
+    &:hover .o_atlas_icon_moon {
+        transform: rotate(-15deg) scale(1.1);
+        color: #6366f1;
+    }
+
+    .fa {
+        color: inherit;
+        font-size: 16px;
+        line-height: 1;
+    }
+}
+
+.o_atlas_systray {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.o_atlas_systray .o_systray_item:not(.o_user_menu) > button,
+.o_atlas_systray .o_systray_item:not(.o_user_menu) > a,
+.o_atlas_systray .o_systray_item:not(.o_user_menu) > .dropdown > .dropdown-toggle {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--atlas-radius-8);
+    background: transparent;
+    color: var(--atlas-topbar-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: none;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.o_atlas_systray .o_systray_item:not(.o_user_menu) > button:hover,
+.o_atlas_systray .o_systray_item:not(.o_user_menu) > a:hover,
+.o_atlas_systray .o_systray_item:not(.o_user_menu) > .dropdown > .dropdown-toggle:hover,
+.o_atlas_systray .o_systray_item:not(.o_user_menu).show > .dropdown > .dropdown-toggle {
+    background: var(--atlas-hover-bg);
+    color: var(--atlas-text-primary);
+}
+
+.o_atlas_systray .o_systray_item:not(.o_user_menu) > .dropdown > .dropdown-toggle::after {
+    display: none;
+}
+
+.o_atlas_systray .o_systray_item:not(.o_user_menu) i,
+.o_atlas_systray .o_systray_item:not(.o_user_menu) .fa,
+.o_atlas_systray .o_systray_item:not(.o_user_menu) .oi,
+.o_atlas_systray .o_systray_item:not(.o_user_menu) svg {
+    color: inherit;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.o_atlas_systray .o_systray_item:not(.o_user_menu) > .dropdown > .dropdown-toggle .badge,
+.o_atlas_systray .o_systray_item:not(.o_user_menu) > button .badge {
+    top: 8px;
+    right: 10px;
+    background-color: var(--atlas-systray-badge-bg, var(--atlas-primary)) !important;
+    color: var(--atlas-systray-badge-text, #ffffff) !important;
+}
+
+.o_atlas_systray .o_atlas_systray_button_activity {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: var(--atlas-radius-8);
+    background: transparent !important;
+    color: var(--atlas-topbar-text) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+.o_atlas_systray .o_atlas_systray_button_activity:hover,
+.o_atlas_systray .show .o_atlas_systray_button_activity {
+    background: var(--atlas-hover-bg);
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_systray .o_atlas_systray_button_messaging {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: var(--atlas-radius-8);
+    background: transparent !important;
+    color: var(--atlas-topbar-text) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+.o_atlas_systray .o_atlas_systray_button_messaging:hover,
+.o_atlas_systray .show .o_atlas_systray_button_messaging {
+    background: var(--atlas-hover-bg);
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_systray .o-mail-ActivityMenu-counter,
+.o_atlas_systray .o-mail-MessagingMenu-counter {
+    border: 0;
+    background-color: var(--atlas-systray-badge-bg, var(--atlas-primary)) !important;
+    color: var(--atlas-systray-badge-text, #ffffff) !important;
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--atlas-systray-badge-bg, var(--atlas-primary)) 35%, transparent);
+}
+
+.o_atlas_systray .o_switch_company_menu > .dropdown > .dropdown-toggle,
+.o_atlas_systray .o_atlas_company_switcher_button {
+    min-width: 34px;
+    max-width: 190px;
+    height: 34px;
+    justify-content: flex-start;
+    padding: 0 10px !important;
+    background: transparent !important;
+    border: 0 !important;
+    color: var(--atlas-topbar-text) !important;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+.o_atlas_systray .o_atlas_company_switcher_button {
+    gap: 10px;
+}
+
+.o_atlas_systray .o_switch_company_menu > .dropdown > .dropdown-toggle:hover,
+.o_atlas_systray .o_switch_company_menu.show > .dropdown > .dropdown-toggle,
+.o_atlas_systray .o_atlas_company_switcher_button:hover {
+    background: var(--atlas-hover-bg);
+    color: var(--atlas-text-primary) !important;
+}
+
+.o_atlas_systray .o_switch_company_menu .oe_topbar_name,
+.o_atlas_systray .o_atlas_company_switcher_button .oe_topbar_name {
+    display: block !important;
+    max-width: 130px;
+    color: inherit;
+}
+
+.o_atlas_systray .o_switch_company_menu > .dropdown > .dropdown-toggle i,
+.o_atlas_systray .o_atlas_company_switcher_button i {
+    color: inherit !important;
+    font-size: 16px;
+    opacity: 1 !important;
+}
+
+.o_atlas_systray .o_switch_company_menu > .dropdown > .dropdown-toggle:hover i,
+.o_atlas_systray .o_switch_company_menu.show > .dropdown > .dropdown-toggle i,
+.o_atlas_systray .o_atlas_company_switcher_button:hover i {
+    color: inherit;
+}
+
+.o_atlas_company_switcher_chevron {
+    margin-left: auto;
+    font-size: 12px !important;
+    color: inherit;
+}
+
+.o_atlas_systray .o_user_menu {
+    margin-left: 2px;
+    padding-left: 12px;
+    border-left: 1px solid var(--atlas-border-color, #dfe5ef);
+    display: inline-flex;
+    align-items: center;
+
+    .o_atlas_user_toggle,
+    .dropdown-toggle,
+    button {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 2px 6px !important;
+        border-radius: var(--atlas-radius-8, 8px);
+        transition: background-color 140ms ease;
+
+        &:hover,
+        &.show {
+            background: var(--atlas-hover-bg, #f1f5f9) !important;
+        }
+    }
+}
+
+.o_atlas_user_block {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;
+}
+
+/* Core web sets only height on .o_user_menu .dropdown-toggle .o_user_avatar — beats our
+   shorter selector and yields a non-square box (e.g. 34×26). Force a square hit target. */
+.o_atlas_systray .o_user_menu .dropdown-toggle .o_user_avatar,
+.o_atlas_user_block .o_user_avatar {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    max-width: 34px;
+    max-height: 34px;
+    flex: 0 0 34px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    display: block;
+}
+
+.o_atlas_user_text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    line-height: 1.05;
+    min-width: 0;
+    max-width: 150px;
+    text-align: left;
+}
+
+.o_atlas_user_name,
+.o_atlas_user_role {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.o_atlas_user_name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--atlas-text-primary, #0f172a) !important;
+    white-space: nowrap;
+}
+
+.o_atlas_user_role {
+    font-size: 11px;
+    color: var(--atlas-text-muted, #64748b) !important;
+    white-space: nowrap;
+}
+
+.o_atlas_user_db {
+    margin-top: 1px;
+    padding: 0;
+    background: transparent;
+    color: var(--atlas-text-muted, #64748b) !important;
+    font-size: 10px;
+    line-height: 1.15;
+}
+
+.o_atlas_user_chevron {
+    color: var(--atlas-topbar-text, #7a889f) !important;
+    font-size: 13px;
+}
+
+.o_atlas_user_toggle {
+    padding: 2px 6px;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.o_atlas_user_toggle::after {
+    display: none;
+}
+
+.o_atlas_subnav {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 28px;
+    padding: 2px 4px 0;
+    border-top: none;
+    background: transparent;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 991.98px) {
+    .o_atlas_subnav {
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 6px 6px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+    }
+
+    .o_atlas_subnav .o_menu_sections {
+        flex-grow: 0;
+        flex-shrink: 0;
+        width: max-content;
+        max-width: none;
+        min-width: 0;
+        flex-wrap: nowrap;
+    }
+
+    .o_atlas_subnav .o_nav_entry,
+    .o_atlas_subnav .o_menu_sections .dropdown > .dropdown-toggle {
+        white-space: nowrap;
+    }
+}
+
+.o_atlas_subnav .o_navbar_breadcrumbs {
+    margin-right: 8px;
+    min-width: 0;
+}
+
+.o_atlas_subnav .o_breadcrumb {
+    margin-bottom: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--atlas-text-muted);
+    gap: 4px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+}
+
+.o_atlas_subnav .o_breadcrumb .active {
+    color: var(--atlas-text-primary);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.o_atlas_subnav .o_menu_sections .o_nav_entry,
+.o_atlas_subnav .o_menu_sections .dropdown-toggle {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 0;
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    color: #607089;
+    padding: 4px 10px;
+    border-radius: var(--atlas-radius-4);
+    border: 1px solid transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+.o_atlas_subnav .o_menu_sections .o_nav_entry.dropdown-item {
+    width: auto !important;
+}
+
+.o_atlas_subnav .o_menu_sections .o_nav_entry:hover,
+.o_atlas_subnav .o_menu_sections .dropdown-toggle:hover {
+    background: #eef3fb;
+    border-color: #d8e1ef;
+    color: var(--atlas-text-primary);
+}
+
+.o_atlas_subnav .o_menu_sections {
+    display: flex !important;
+    /* Core ships flex-grow-1/shrink-1/w-0 utilities with !important — without this the
+       strip grows to the full subnav width and some entry styles push tabs apart. */
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+    flex-basis: auto !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: center;
+    gap: 4px;
+    width: max-content !important;
+    max-width: 100%;
+    min-width: 0;
+    background: #f2f5fb;
+    border: 1px solid #dce4f0;
+    border-radius: var(--atlas-radius-8);
+    padding: 2px;
+}
+
+.o_atlas_subnav .o_menu_sections > * {
+    flex: 0 0 auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.o_atlas_subnav .o_menu_sections_more .dropdown > .dropdown-toggle,
+.o_atlas_subnav .o_menu_sections_more .dropdown.dropdown-toggle {
+    color: #607089;
+    background: #ffffff;
+    border: 1px solid #d7e0ed;
+    border-radius: var(--atlas-radius-4);
+    padding: 4px 10px;
+    box-shadow: none;
+}
+
+.o_atlas_subnav .o_menu_sections_more .dropdown > .dropdown-toggle:hover,
+.o_atlas_subnav .o_menu_sections_more .dropdown.dropdown-toggle:hover {
+    color: var(--atlas-text-primary);
+    background: #eef3fb;
+    border-color: #d8e1ef;
+}
+
+.o_atlas_subnav .o_menu_sections .active > .o_nav_entry,
+.o_atlas_subnav .o_menu_sections .o_nav_entry.active,
+.o_atlas_subnav .o_menu_sections .dropdown.show > .dropdown-toggle,
+.o_atlas_subnav .o_menu_sections .dropdown-toggle.dropdown.show {
+    color: #1f2f47;
+    background: #ffffff;
+    border-color: #d7e0ed;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+@media (max-width: 991.98px) {
+    .o_atlas_navbar {
+        position: static;
+    }
+
+    .o_atlas_topbar {
+        border-radius: var(--atlas-radius-8);
+    }
+
+    .o_atlas_context_app {
+        max-width: 120px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .o_atlas_topbar_divider {
+        display: none;
+    }
+
+    .o_atlas_systray .o_user_menu {
+        margin-left: 0;
+        padding-left: 10px;
+    }
+
+    .o_atlas_user_name {
+        font-size: 12px;
+    }
+
+    .o_atlas_user_role {
+        font-size: 10px;
+    }
+}

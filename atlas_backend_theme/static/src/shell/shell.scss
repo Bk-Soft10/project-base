@@ -1,0 +1,93 @@
+.o_web_client {
+    height: 100vh;
+    overflow: hidden;
+    background: var(--atlas-surface-bg);
+    color: var(--atlas-text-primary);
+}
+
+.o_atlas_shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    /* Top stripe follows topbar token so it does not pick up page background alone. */
+    background: linear-gradient(
+        180deg,
+        var(--atlas-surface-topbar, #ffffff) 0%,
+        var(--atlas-surface-bg, #f3f5fb) 180px
+    );
+}
+
+body.o_atlas_sidebar_mobile_open {
+    overflow: hidden;
+}
+
+.o_atlas_shell_main {
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--atlas-surface-bg);
+    // padding-left: 2px;
+    overflow: hidden;
+}
+
+.o_atlas_shell .o_action_manager {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 14px 14px;
+}
+
+.o_atlas_shell .o_action_manager > .o_action {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-flow: column nowrap;
+    overflow: hidden;
+}
+
+.o_atlas_shell .o_action,
+.o_atlas_shell .o_content,
+.o_atlas_shell .o_view_controller {
+    background: var(--atlas-surface-bg);
+}
+
+.o_atlas_shell .o_content {
+    flex: 1 1 auto;
+    min-height: 0;
+    position: relative;
+    overflow: auto;
+}
+
+.o_atlas_shell .o_content > .o_view_controller {
+    position: relative;
+    height: auto;
+    min-height: 100%;
+}
+
+.o_atlas_shell .o_view_controller .o_view_renderer {
+    padding: 10px 0;
+}
+
+.o_atlas_shell .o_content > .o_list_view > .o_list_renderer > .table-responsive,
+.o_atlas_shell .o_content > .o_view_controller.o_list_view > .o_list_renderer > .table-responsive,
+.o_atlas_shell .o_content > .o_kanban_view,
+.o_atlas_shell .o_content > .o_view_controller.o_kanban_view {
+    border: 1px solid var(--atlas-border-color);
+    border-radius: 12px;
+    background: var(--atlas-surface-raised);
+    box-shadow: var(--atlas-shadow-sm);
+}
+
+.o_atlas_shell .o_content > .o_kanban_view,
+.o_atlas_shell .o_content > .o_view_controller.o_kanban_view {
+    overflow: visible;
+}
+
+.o_fullscreen .tt_apps_sidebar_panel,
+.o_fullscreen .o_atlas_sidebar_panel {
+    display: none;
+}
